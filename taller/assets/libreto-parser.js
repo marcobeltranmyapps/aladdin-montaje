@@ -5,7 +5,7 @@
  * libreto actual sin ningún paso de build intermedio.
  *
  * Para actualizar el sitio tras editar el libreto: copia el .md nuevo a
- * public/data/Libreto_Aladdin.md (ver public/sync_libreto.sh) y listo.
+ * public/taller/data/Libreto_Aladdin.md (ver sync_data.sh) y listo.
  */
 (function (global) {
   "use strict";
