@@ -61,11 +61,16 @@
   .tab:focus-visible, .zbtn:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .maptools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0; font-size: 12.5px; color: var(--ink-soft); }
+  .tools-izq { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ir-esc { font: inherit; font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; padding: 5px 12px; border-radius: 999px;
+            background: linear-gradient(#d45be0, #8a2aa8); border: 1px solid #f0b6f5; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .ir-esc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .zoom { display: flex; gap: 6px; }
   .zbtn { font: inherit; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; line-height: 1; cursor: pointer;
           color: var(--ink); background: var(--card); border: 1px solid var(--card-b); }
   .mapa-wrap { overflow-x: auto; overflow-y: hidden; border-radius: 14px; background: rgba(15,4,30,.35); border: 1px solid var(--card-b); }
   svg.mapa { display: block; width: calc(var(--zoom, 1) * 100%); min-width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  .esc-txt { font: 800 15px var(--font-body); fill: #fff; text-anchor: middle; dominant-baseline: central; letter-spacing: 5px; paint-order: stroke; stroke: rgba(60,10,80,.45); stroke-width: 1.2px; pointer-events: none; }
   .zona-vert { font: 700 8.2px var(--font-body); fill: #1d0c33; text-anchor: middle; dominant-baseline: central; letter-spacing: 1.4px; pointer-events: none; }
   .seat { cursor: pointer; outline: none; }
   .seat rect { fill: var(--libre); stroke: rgba(255,255,255,.18); stroke-width: .5; transition: fill .12s; }
@@ -304,7 +309,11 @@
     frag.appendChild(tabs);
 
     const tools = h('div', { class: 'maptools' });
-    tools.appendChild(h('span', null, 'Toca un asiento libre para seleccionarlo'));
+    const ayuda = h('span', null, 'Toca un asiento libre para seleccionarlo');
+    const irEsc = h('button', { class: 'ir-esc', type: 'button' }, 'El escenario está abajo del mapa ▼');
+    irEsc.addEventListener('click', () => { const e = document.querySelector('.esc-g'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    const izq = h('div', { class: 'tools-izq' }); izq.appendChild(ayuda); izq.appendChild(irEsc);
+    tools.appendChild(izq);
     const z = h('div', { class: 'zoom' });
     [['−', 'Alejar', -0.5], ['+', 'Acercar', 0.5]].forEach(([txt, lbl, d]) => {
       const b = h('button', { class: 'zbtn', type: 'button', 'aria-label': lbl }, txt);
@@ -424,15 +433,44 @@
     svg.appendChild(g);
   }
 
+  // El escenario: botón grande y legible (más alto que en el plano, con degradado, brillo y sombra).
+  const ESC_EXTRA = 14;
+  function dibujarEscenario(svg, d) {
+    const h = d.h + ESC_EXTRA, r = 9;
+    const defs = s('defs');
+    const gr = s('linearGradient', { id: 'gradEsc', x1: 0, y1: 0, x2: 0, y2: 1 });
+    gr.appendChild(s('stop', { offset: '0', 'stop-color': '#d45be0' }));
+    gr.appendChild(s('stop', { offset: '1', 'stop-color': '#8a2aa8' }));
+    defs.appendChild(gr);
+    const f = s('filter', { id: 'sombraEsc', x: '-10%', y: '-30%', width: '120%', height: '190%' });
+    f.appendChild(s('feDropShadow', { dx: 0, dy: 2.2, stdDeviation: 1.8, 'flood-color': '#000', 'flood-opacity': .55 }));
+    defs.appendChild(f);
+    svg.appendChild(defs);
+    // haz de luz: del escenario hacia la sala, para que se entienda hacia dónde mira todo el mapa
+    const gl = s('linearGradient', { id: 'gradLuz', x1: 0, y1: 1, x2: 0, y2: 0 });
+    gl.appendChild(s('stop', { offset: '0', 'stop-color': '#e07cf0', 'stop-opacity': .38 }));
+    gl.appendChild(s('stop', { offset: '1', 'stop-color': '#e07cf0', 'stop-opacity': 0 }));
+    defs.appendChild(gl);
+    const W = teatro.viewBox[2], yTop = d.y - 300;
+    svg.appendChild(s('polygon', { points: (d.x + 20) + ',' + d.y + ' ' + (d.x + d.w - 20) + ',' + d.y + ' ' + (W - 6) + ',' + yTop + ' ' + 6 + ',' + yTop,
+      fill: 'url(#gradLuz)', 'aria-hidden': 'true', 'pointer-events': 'none' }));
+    const g = s('g', { class: 'esc-g', 'aria-label': 'Escenario', role: 'img' });
+    g.appendChild(s('rect', { x: d.x, y: d.y, width: d.w, height: h, rx: r, fill: 'url(#gradEsc)', stroke: '#f0b6f5', 'stroke-width': 1.2, filter: 'url(#sombraEsc)' }));
+    g.appendChild(s('rect', { x: d.x + 3, y: d.y + 2.5, width: d.w - 6, height: h * 0.42, rx: r - 3, fill: '#fff', 'fill-opacity': .2 }));
+    g.appendChild(s('text', { class: 'esc-txt', x: d.x + d.w / 2, y: d.y + h / 2 + 0.6 }, 'ESCENARIO'));
+    svg.appendChild(g);
+  }
+
   // ---------- mapa SVG ----------
   function dibujarMapa() {
     const vb = teatro.viewBox, bw = teatro.butaca.w, bh = teatro.butaca.h;
-    const svg = s('svg', { class: 'mapa', viewBox: [-24, 0, vb[2] + 24, vb[3]].join(' '), role: 'group', 'aria-label': 'Mapa de asientos del teatro' });
+    const svg = s('svg', { class: 'mapa', viewBox: [-24, 0, vb[2] + 24, vb[3] + ESC_EXTRA].join(' '), role: 'group', 'aria-label': 'Mapa de asientos del teatro' });
     svg.style.setProperty('--zoom', zoom);
     fondosZonas(svg);   // primero: queda detrás de todo lo demás
     const decorFill = { salida: '#3b3150', escenario: '#b8932f', baranda: '#17102a', cabina: 'none', aforo: 'none' };
     for (const d of teatro.decor) {
       if (d.tipo === 'aforo') continue;
+      if (d.tipo === 'escenario') { dibujarEscenario(svg, d); continue; }
       svg.appendChild(s('rect', { x: d.x, y: d.y, width: d.w, height: d.h, rx: 1.5, fill: decorFill[d.tipo] || 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': .5 }));
       const cx = d.x + d.w / 2, cy = d.y + d.h / 2;
       const t = s('text', { class: 'decor-txt', x: cx, y: cy }, d.texto);
