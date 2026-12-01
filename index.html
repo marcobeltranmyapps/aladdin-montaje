@@ -18,14 +18,53 @@
 <meta name="twitter:title" content="Aladdin y la lámpara maravillosa">
 <meta name="twitter:description" content="Teatro musical — B612 Audiovisual">
 <meta name="twitter:image" content="https://aladdin.b612.org.pe/assets/og-landing.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;700&display=swap">
 <style>
-  html, body { margin: 0; height: 100%; }
-  body {
-    min-height: 100vh; min-height: 100dvh;
-    display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y mandatory; background: #24103f; }
+  body { margin: 0; font-family: 'Vazirmatn', 'Segoe UI', system-ui, -apple-system, sans-serif; color: #f6eefc; }
+  /* cada "página" ocupa toda la pantalla y el scroll se detiene en ella (como en Frozen) */
+  section {
+    position: relative; height: 100vh; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always;
+    display: flex; align-items: center; justify-content: center; padding: 24px;
     background: #2a0f4a radial-gradient(ellipse at 50% 42%, #6e34a0 0%, #4a2278 42%, #24103f 100%);
   }
   .logo { display: block; width: min(88vw, 680px); height: auto; filter: drop-shadow(0 10px 30px rgba(20, 6, 40, 0.55)); }
+
+  /* flecha que invita a bajar (sobre el botón flotante) */
+  .scroll-hint {
+    position: absolute; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 14px; cursor: pointer;
+    background: none; border: 0; color: #e8b84a; filter: drop-shadow(0 0 8px rgba(232, 184, 74, .55));
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+  .scroll-hint svg { display: block; width: 30px; height: 30px; }
+  .scroll-hint span { font: 700 11px/1 'Vazirmatn', 'Segoe UI', system-ui, sans-serif; letter-spacing: .35em; text-transform: uppercase; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
+  .scroll-hint:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 10px; }
+  @keyframes bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } html { scroll-behavior: auto; } }
+
+  /* página 2: la historia */
+  .historia { height: auto; min-height: 100vh; min-height: 100svh; padding-top: 36px; padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+  .historia-in { max-width: 34rem; text-align: center; }
+  .historia h2 { font: 700 clamp(26px, 5.5vw, 36px)/1.1 'Amiri', Georgia, serif; color: #e8b84a; margin: 0 0 10px; }
+  .historia h2::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; margin: 10px auto 0; background: #e8b84a; opacity: .8; }
+  .historia p { font-size: clamp(13px, 3.4vw, 15.5px); line-height: 1.55; margin: 0 0 clamp(8px, 1.8vh, 14px); color: #f1e8fa; }
+  .historia p:last-child { margin-bottom: 0; }
+  .historia strong { color: #fff; }
+
+  /* página 3: detalles de la función */
+  .detalles { height: auto; min-height: 100vh; min-height: 100svh; padding-top: 36px; padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+  .detalles-in { width: 100%; max-width: 30rem; }
+  .detalles h2 { font: 700 clamp(26px, 5.5vw, 36px)/1.1 'Amiri', Georgia, serif; color: #e8b84a; margin: 0 0 clamp(12px, 2.4vh, 20px); }
+  .det-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, 2.2vh, 18px); }
+  .det-lista li { display: flex; gap: 14px; align-items: flex-start; }
+  .det-lista svg { flex: none; width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: #e8b84a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .det-lista h3 { margin: 0 0 2px; font-size: clamp(14.5px, 3.8vw, 16.5px); font-weight: 700; color: #fff; }
+  .det-lista p { margin: 0; font-size: clamp(13px, 3.4vw, 15px); line-height: 1.5; color: #e6daf3; }
+  .det-lista a { color: #e8b84a; }
+  .det-lista a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 3px; }
   .comprar {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     z-index: 10; white-space: nowrap; text-decoration: none;
@@ -40,8 +79,59 @@
 </style>
 </head>
 <body>
-<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Aladdin y la lámpara maravillosa</h1>
-<img class="logo" src="assets/logo-aladdin.webp" alt="Aladdin y la Lámpara Maravillosa" width="1400" height="803">
+<section class="portada" id="portada" aria-label="Aladdin y la lámpara maravillosa">
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Aladdin y la lámpara maravillosa</h1>
+  <img class="logo" src="assets/logo-aladdin.webp" alt="Aladdin y la Lámpara Maravillosa" width="1400" height="803">
+  <button class="scroll-hint" type="button" aria-label="Ver la historia" onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
+    <span>Desliza</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+</section>
+
+<section class="historia" id="historia" aria-labelledby="historia-t">
+  <div class="historia-in">
+    <h2 id="historia-t">La historia</h2>
+    <p>En la ciudad de <strong>Agrabah</strong>, en Oriente Medio, la princesa <strong>Jasmine</strong> se siente atrapada por el deseo de su padre de encontrarle un esposo de la realeza. Mientras tanto, la mano derecha del Sultán, <strong>Jafar</strong>, trama quedarse con el trono. Cuando Jasmine se escapa del palacio de incógnito, conecta al instante con <strong>Aladdin</strong>, un encantador chico de la calle y ladrón reformado.</p>
+    <p>Tras ser descubiertos juntos, Aladdin es condenado a muerte, pero Jafar lo salva ordenándole que traiga una lámpara de la Cueva de las Maravillas. Donde hay una lámpara, ¡hay un <strong>Genio</strong>!, y una vez que Aladdin libera sin querer a este, ¡cualquier cosa puede pasar! ¿Lo ayudará su nueva identidad como el «Príncipe Ali» a ganarse el corazón de Jasmine y a frustrar los malvados planes de Jafar? ¿Se cumplirá alguna vez el deseo de libertad del Genio?</p>
+  </div>
+  <button class="scroll-hint" type="button" aria-label="Ver los detalles de la función" onclick="document.getElementById('detalles').scrollIntoView({behavior:'smooth'})">
+    <span>Detalles</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+</section>
+
+<section class="detalles" id="detalles" aria-labelledby="detalles-t">
+  <div class="detalles-in">
+    <h2 id="detalles-t">Detalles</h2>
+    <ul class="det-lista">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div><h3>Duración</h3><p>2 horas, incluyendo un intermedio.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.2c1 1.4 2.1 2 3.5 2s2.5-.6 3.5-2"/><path d="M9 9.5v.6M15 9.5v.6"/></svg>
+        <div><h3>Edades</h3><p>Apta para todo público.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4v.1"/></svg>
+        <div><h3>Aviso de contenido</h3><p>En esta producción se usan humo y luces intensas.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3v3.5L12 12l-4 5.5V21M16 3v3.5L12 12l4 5.5V21"/></svg>
+        <div><h3>Ingreso tarde</h3><p>Quienes lleguen tarde ingresarán cuando la producción lo permita, sin interrumpir la función.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M12 12.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg>
+        <div><h3>Fechas de función</h3><p>Sábado 20 de febrero de 2027<br>Funciones de 4:00 pm y 7:00 pm.</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <div><h3>Lugar</h3><p>Teatro Antonio Banderas — Centro Español<br>Av. Salaverry 1910, Jesús María, Lima<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Teatro%20Antonio%20Banderas%2C%20Av.%20Salaverry%201910%2C%20Jes%C3%BAs%20Mar%C3%ADa%2C%20Lima" target="_blank" rel="noopener">Ver en el mapa</a></p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <a class="comprar" href="entradas/">Comprar entradas</a>
 </body>
 </html>
