@@ -53,18 +53,46 @@
   .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
   .nota { color: var(--ink-soft); font-size: 13px; margin: 8px 0 0; }
 
-  .tabs { display: flex; gap: 8px; margin: 18px 0 10px; }
-  .tab { flex: 1; font: inherit; font-weight: 600; font-size: 14px; padding: 11px 8px; border-radius: 12px; cursor: pointer;
-         color: var(--ink); background: var(--card); border: 1px solid var(--card-b); }
-  .tab[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
-  .tab:disabled { opacity: .45; cursor: not-allowed; }
+  .back-link { display: inline-block; color: var(--gold); text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 0; }
+  .back-link:hover { text-decoration: underline; }
+  .back-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+  .countdown { display: none; position: fixed; top: 10px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 860px; z-index: 40;
+               flex-direction: column; align-items: center; justify-content: center; text-align: center; text-transform: uppercase; letter-spacing: .03em;
+               background: radial-gradient(120% 160% at 10% 0%, rgba(255,255,255,.16), transparent 55%), linear-gradient(#4a2278, #2f1654);
+               border: 1px solid var(--gold); border-radius: 12px; padding: 12px 16px; color: var(--ink);
+               box-shadow: 0 0 18px rgba(232,184,74,.28), 0 6px 18px rgba(10,2,22,.5);
+               transition: padding .2s ease, top .2s ease; }
+  .countdown.visible { display: flex; }
+  .cd-time { font-size: 17px; font-weight: 800; color: var(--gold); transition: font-size .2s ease; }
+  .cd-label { font-size: 11.5px; font-weight: 600; opacity: .92; margin-top: 2px; transition: font-size .2s ease; }
+  .countdown.compact { top: 6px; padding: 6px 14px; border-radius: 9px; }
+  .countdown.compact .cd-time { font-size: 12px; }
+  .countdown.compact .cd-label { font-size: 8.5px; margin-top: 1px; }
+  @keyframes cd-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  .countdown.visible .cd-time, .countdown.visible .cd-label { animation: cd-pulse 2s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .countdown.visible .cd-time, .countdown.visible .cd-label { animation: none; } }
+
+  .paso { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 22px; margin: 22px 0 8px; color: var(--ink); }
+  .paso-n { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: var(--gold-ink);
+            font: 800 15px var(--font-body); flex-shrink: 0; }
+  .paso-func { margin: 0 0 8px; font-size: 14px; color: var(--ink-soft); }
+  .paso-func strong { color: var(--gold); }
+  .ayuda { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+
+  .tabs { display: flex; gap: 10px; margin: 0 0 6px; }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 68px; font: inherit; padding: 10px 8px; border-radius: 14px; cursor: pointer;
+         color: var(--ink); background: var(--card); border: 1.5px dashed rgba(232,184,74,.6); transition: background .15s, transform .1s; }
+  .tab:hover:not(:disabled):not([aria-selected="true"]) { background: rgba(232,184,74,.16); }
+  .tab:active:not(:disabled) { transform: scale(.98); }
+  .tab-t { font-size: 22px; font-weight: 800; line-height: 1.1; }
+  .tab-s { font-size: 12px; font-weight: 600; opacity: .85; }
+  .tab[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); border: 1.5px solid var(--gold); box-shadow: 0 4px 14px rgba(232,184,74,.35); }
+  .tab[aria-selected="true"] .tab-s { opacity: 1; }
+  .tab:disabled { opacity: .5; cursor: not-allowed; }
   .tab:focus-visible, .zbtn:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .maptools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0; font-size: 12.5px; color: var(--ink-soft); }
-  .tools-izq { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .ir-esc { font: inherit; font-size: 12.5px; font-weight: 700; color: #fff; cursor: pointer; padding: 5px 12px; border-radius: 999px;
-            background: linear-gradient(#d45be0, #8a2aa8); border: 1px solid #f0b6f5; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
-  .ir-esc:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .zoom { display: flex; gap: 6px; }
   .zbtn { font: inherit; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; line-height: 1; cursor: pointer;
           color: var(--ink); background: var(--card); border: 1px solid var(--card-b); }
@@ -130,7 +158,14 @@
 </style>
 </head>
 <body>
+<div class="countdown" id="cd" role="timer" aria-live="off">
+  <div class="cd-time" id="cd-t"></div>
+  <div class="cd-label" id="cd-l"></div>
+</div>
+<div id="cd-sp" aria-hidden="true"></div>
+
 <div class="wrap">
+  <a class="back-link" href="../">&larr; Volver al inicio</a>
   <header class="top">
     <img src="../assets/logo-aladdin.webp" alt="Aladdin y la Lámpara Maravillosa" width="1400" height="803">
     <h1>Entradas</h1>
@@ -297,23 +332,30 @@
     $('recomendaciones').hidden = false;
 
     const frag = document.createDocumentFragment();
-    frag.appendChild(h('div', { class: 'card count', id: 'cuenta' }));
     frag.appendChild(tablaPrecios());
 
+    // paso 1: elegir la función
+    const p1 = h('h2', { class: 'paso' });
+    p1.appendChild(h('span', { class: 'paso-n' }, '1')); p1.appendChild(document.createTextNode('Elige la función'));
+    frag.appendChild(p1);
     const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Función' });
     for (const f of data.funciones) {
-      const t = h('button', { class: 'tab', type: 'button', role: 'tab', 'data-f': f.id, 'aria-label': 'Función ' + f.etiqueta }, etiquetaTab(f));
+      const t = h('button', { class: 'tab', type: 'button', role: 'tab', 'data-f': f.id, 'aria-label': 'Función ' + f.etiqueta });
+      t.appendChild(h('span', { class: 'tab-t' }, etiquetaTab(f)));
+      t.appendChild(h('span', { class: 'tab-s' }));
       t.addEventListener('click', () => cambiarFuncion(f.id));
       tabs.appendChild(t);
     }
     frag.appendChild(tabs);
 
+    // paso 2: elegir los asientos de esa función
+    const p2 = h('h2', { class: 'paso' });
+    p2.appendChild(h('span', { class: 'paso-n' }, '2')); p2.appendChild(document.createTextNode('Elige tus asientos'));
+    frag.appendChild(p2);
+    frag.appendChild(h('p', { class: 'paso-func', id: 'paso-func' }));
+
     const tools = h('div', { class: 'maptools' });
-    const ayuda = h('span', null, 'Toca un asiento libre para seleccionarlo');
-    const irEsc = h('button', { class: 'ir-esc', type: 'button' }, 'El escenario está abajo del mapa ▼');
-    irEsc.addEventListener('click', () => { const e = document.querySelector('.esc-g'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
-    const izq = h('div', { class: 'tools-izq' }); izq.appendChild(ayuda); izq.appendChild(irEsc);
-    tools.appendChild(izq);
+    tools.appendChild(h('span', { class: 'ayuda' }, 'Toca un asiento verde para seleccionarlo'));
     const z = h('div', { class: 'zoom' });
     [['−', 'Alejar', -0.5], ['+', 'Acercar', 0.5]].forEach(([txt, lbl, d]) => {
       const b = h('button', { class: 'zbtn', type: 'button', 'aria-label': lbl }, txt);
@@ -368,21 +410,37 @@
     return c;
   }
 
-  function actualizarCuenta() {
-    const el = $('cuenta'); if (!el) return;
-    const m = data.meta;
-    el.textContent = '';
-    if (m.preventaHasta && enPreventa()) {
-      const ms = Date.parse(m.preventaHasta) - Date.now();
-      const d = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4);
-      el.appendChild(document.createTextNode('Preventa: faltan '));
-      el.appendChild(h('strong', null, (d ? d + ' d ' : '') + hh + ' h ' + mm + ' min'));
-    } else if (m.preventaHasta) {
-      el.appendChild(document.createTextNode('La preventa terminó · rige el precio normal'));
-    } else {
-      el.appendChild(document.createTextNode('Elige tu función y tus asientos'));
-    }
+  // ---------- cuenta regresiva fija arriba (como en Frozen: grande al inicio, compacta al hacer scroll) ----------
+  const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+  let spacerAlto = 0;
+  function medirCuenta() {
+    const b = $('cd'), sp = $('cd-sp'); if (!b) return;
+    if (!b.classList.contains('visible')) { sp.style.height = '0'; return; }
+    if (!b.classList.contains('compact')) spacerAlto = b.getBoundingClientRect().height + 16;
+    sp.style.height = spacerAlto + 'px';      // fijo: no salta cuando el banner se hace pequeño
   }
+  function actualizarCuenta() {
+    const b = $('cd'); if (!b || !data) return;
+    const m = data.meta, now = Date.now();
+    let objetivo = null, rotulo = '';
+    if (m.ventaAbierta && m.preventaHasta && now < Date.parse(m.preventaHasta)) { objetivo = Date.parse(m.preventaHasta); rotulo = 'para que acabe la preventa'; }
+    else if (m.ventaAbierta) {
+      const prox = data.funciones.map(f => Date.parse(f.inicio)).filter(t => t > now).sort((x, y) => x - y)[0];
+      if (prox) { objetivo = prox; rotulo = 'para el estreno'; }
+    }
+    if (!objetivo) { b.classList.remove('visible'); medirCuenta(); return; }
+    const min = Math.floor((objetivo - now) / 60000);
+    $('cd-t').textContent = plural(Math.floor(min / 1440), 'día', 'días') + ', ' + plural(Math.floor(min % 1440 / 60), 'hora', 'horas') + ', ' + plural(min % 60, 'minuto', 'minutos');
+    $('cd-l').textContent = rotulo;
+    b.classList.add('visible');
+    medirCuenta();
+  }
+  window.addEventListener('scroll', () => {
+    const b = $('cd'); if (!b) return;
+    const compacto = window.scrollY > 12;
+    if (b.classList.contains('compact') !== compacto) b.classList.toggle('compact', compacto);
+  }, { passive: true });
+  window.addEventListener('resize', () => { const b = $('cd'); if (b && !b.classList.contains('compact')) medirCuenta(); });
 
   // ---------- fondo de color por zona ----------
   // Cada zona es una banda que cubre sus filas de lado a lado. El límite entre dos zonas sigue la
@@ -573,7 +631,10 @@
       const on = t.getAttribute('data-f') === funcion;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.disabled = sel.length > 0 && !on;
+      t.querySelector('.tab-s').textContent = on ? '✓ Función elegida' : (t.disabled ? 'Cancela tu selección para cambiar' : 'Toca para elegirla');
     });
+    const f = data.funciones.find(x => x.id === funcion), pf = $('paso-func');
+    if (f && pf) { pf.textContent = ''; pf.appendChild(document.createTextNode('Estás viendo los asientos de la función de las ')); pf.appendChild(h('strong', null, etiquetaTab(f))); }
   }
   function cambiarFuncion(id) {
     if (id === funcion) return;
