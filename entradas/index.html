@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entradas — Aladdin y la lámpara maravillosa</title>
+<meta name="description" content="Reserva tus entradas para Aladdin y la lámpara maravillosa — elige tus asientos en el Teatro Antonio Banderas.">
+<meta name="theme-color" content="#3a1a62">
+<link rel="canonical" href="https://aladdin.b612.org.pe/entradas/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aladdin.b612.org.pe/entradas/">
+<meta property="og:title" content="Entradas — Aladdin y la lámpara maravillosa">
+<meta property="og:description" content="Elige tus asientos y reserva tus entradas — Teatro Antonio Banderas, 20 de febrero de 2027.">
+<meta property="og:image" content="https://aladdin.b612.org.pe/assets/og-landing.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Entradas — Aladdin y la lámpara maravillosa">
+<meta name="twitter:description" content="Elige tus asientos y reserva tus entradas — Teatro Antonio Banderas, 20 de febrero de 2027.">
+<meta name="twitter:image" content="https://aladdin.b612.org.pe/assets/og-landing.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #24103f; --bg2: #3a1a62; --card: rgba(255,255,255,0.07); --card-b: rgba(255,255,255,0.14);
+    --ink: #f6eefc; --ink-soft: #cdbfe3; --gold: #e8b84a; --gold-ink: #2a1048;
+    --libre: #35b25c; --reserva: #f28c1e; --ocupado: #d9363e; --nodisp: #2f2640; --silla: #1b78a6; --sel: #fff6d6;
+    --font-display: 'Amiri', Georgia, serif; --font-body: 'Vazirmatn', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font-body); line-height: 1.5;
+    background: var(--bg) radial-gradient(ellipse at 50% 0%, #5b2d8e 0%, var(--bg2) 38%, var(--bg) 100%) fixed;
+    padding-bottom: 130px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 22px 16px 24px; }
+  header.top { text-align: center; }
+  header.top img { width: min(70vw, 330px); height: auto; filter: drop-shadow(0 8px 22px rgba(15,4,30,.5)); }
+  h1 { font-family: var(--font-display); font-size: 28px; margin: 6px 0 2px; }
+  .fecha { font-family: var(--font-display); font-size: 21px; font-weight: 700; color: var(--gold); margin: 0 0 6px; }
+  .sub { color: var(--ink-soft); font-size: 14px; margin: 0; }
+  .sub span { display: block; }
+  .sub a { color: var(--gold); }
+  .card { background: var(--card); border: 1px solid var(--card-b); border-radius: 16px; padding: 14px 16px; margin: 16px 0; }
+  .card h2 { font-family: var(--font-display); font-size: 19px; margin: 0 0 8px; color: var(--gold); }
+  .count { text-align: center; font-size: 15px; }
+  .count strong { color: var(--gold); font-size: 17px; }
+  table.precios { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.precios th { text-align: left; font-weight: 600; color: var(--ink-soft); font-size: 12px; padding: 4px 6px; }
+  table.precios td { padding: 6px; border-top: 1px solid var(--card-b); }
+  table.precios td.num, table.precios th.num { text-align: right; white-space: nowrap; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+  .nota { color: var(--ink-soft); font-size: 13px; margin: 8px 0 0; }
+
+  .tabs { display: flex; gap: 8px; margin: 18px 0 10px; }
+  .tab { flex: 1; font: inherit; font-weight: 600; font-size: 14px; padding: 11px 8px; border-radius: 12px; cursor: pointer;
+         color: var(--ink); background: var(--card); border: 1px solid var(--card-b); }
+  .tab[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+  .tab:disabled { opacity: .45; cursor: not-allowed; }
+  .tab:focus-visible, .zbtn:focus-visible, .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .maptools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0; font-size: 12.5px; color: var(--ink-soft); }
+  .zoom { display: flex; gap: 6px; }
+  .zbtn { font: inherit; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; line-height: 1; cursor: pointer;
+          color: var(--ink); background: var(--card); border: 1px solid var(--card-b); }
+  .mapa-wrap { overflow-x: auto; overflow-y: hidden; border-radius: 14px; background: rgba(15,4,30,.35); border: 1px solid var(--card-b); }
+  svg.mapa { display: block; width: calc(var(--zoom, 1) * 100%); min-width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+  .zona-vert { font: 700 8.2px var(--font-body); fill: #1d0c33; text-anchor: middle; dominant-baseline: central; letter-spacing: 1.4px; pointer-events: none; }
+  .seat { cursor: pointer; outline: none; }
+  .seat rect { fill: var(--libre); stroke: rgba(255,255,255,.18); stroke-width: .5; transition: fill .12s; }
+  .seat text { font: 600 6.6px var(--font-body); fill: #08240f; text-anchor: middle; pointer-events: none; }
+  .seat:hover rect { stroke: #fff; stroke-width: 1; }
+  .seat:focus-visible rect { stroke: var(--gold); stroke-width: 2; }
+  .seat.reserva rect { fill: var(--reserva); } .seat.reserva text { fill: #3a1d00; }
+  .seat.ocupado rect { fill: var(--ocupado); } .seat.ocupado text { fill: #fff; }
+  .seat.conadis rect, .seat.bloqueado rect { fill: var(--nodisp); stroke: none; } .seat.conadis text, .seat.bloqueado text { fill: #7d6c96; }
+  .seat.ocupado, .seat.reserva, .seat.conadis, .seat.bloqueado { cursor: not-allowed; }
+  .seat.sel rect { fill: var(--sel); stroke: var(--gold); stroke-width: 1.8; }
+  .seat.sel text { fill: #4a2a00; }
+  .fila-lbl { font: 600 6.4px var(--font-body); fill: #b9a6d6; text-anchor: middle; dominant-baseline: central; }
+  .decor-txt { font: 600 6px var(--font-body); text-anchor: middle; dominant-baseline: central; fill: #fff; letter-spacing: .4px; }
+  .zona-lbl { font: 700 9px var(--font-body); fill: #cdbfe3; text-anchor: middle; letter-spacing: 2px; }
+  .zona-lbl .zona-sub { font-weight: 500; font-size: 7px; letter-spacing: .3px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; color: var(--ink-soft); margin: 10px 2px; }
+  .legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 6px; }
+  .leg-zonas { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding-top: 8px; border-top: 1px solid var(--card-b); }
+  .leg-zonas b { color: var(--ink); font-weight: 600; }
+  .upd { font-size: 12px; color: var(--ink-soft); margin: 0 2px 10px; }
+
+  .galeria { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .foto { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-b); background: rgba(15,4,30,.35); }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .foto:hover img { transform: scale(1.03); }
+  .foto span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; font-size: 13px; font-weight: 600; color: #fff;
+               background: linear-gradient(transparent, rgba(15,4,30,.85)); }
+  .foto:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  @media (min-width: 640px) {
+    .galeria { grid-template-columns: 1fr 1.25fr; grid-template-rows: 1fr 1fr; }
+    .foto.alta { grid-row: 1 / span 2; }
+  }
+  .rec { margin: 0; padding-left: 18px; font-size: 14px; }
+  .rec li { margin: 4px 0; }
+
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: #1d0c33; color: var(--ink);
+           border: 1px solid var(--gold); padding: 9px 16px; border-radius: 12px; font-size: 13.5px; opacity: 0; pointer-events: none;
+           transition: all .2s; z-index: 30; max-width: 90vw; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; transform: translateY(110%); transition: transform .22s;
+         padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(29,12,51,.94);
+         -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--gold); }
+  .bar.show { transform: none; }
+  .bar-in { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bar-txt { font-size: 13.5px; line-height: 1.35; } .bar-txt strong { color: var(--gold); }
+  .bar-act { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn { font: inherit; font-weight: 700; font-size: 14px; border-radius: 12px; padding: 11px 16px; cursor: pointer; border: 1px solid var(--card-b);
+         color: var(--ink); background: var(--card); }
+  .btn.go { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); text-decoration: none; display: inline-flex; align-items: center; }
+  .cerrada { text-align: center; padding: 30px 16px; }
+  .cerrada h2 { font-size: 24px; }
+  .err { text-align: center; padding: 24px 12px; color: var(--ink-soft); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 520px) { .bar-in { flex-direction: column; align-items: stretch; } .bar-act { justify-content: stretch; } .bar-act .btn { flex: 1; justify-content: center; } body { padding-bottom: 170px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="../assets/logo-aladdin.webp" alt="Aladdin y la Lámpara Maravillosa" width="1400" height="803">
+    <h1>Entradas</h1>
+    <p class="fecha" id="fecha"></p>
+    <p class="sub" id="lugar"></p>
+  </header>
+
+  <div id="app"><div class="err">Cargando mapa de asientos…</div></div>
+
+  <div class="card" id="sala" hidden>
+    <h2>Conoce la sala</h2>
+    <p class="nota" style="margin:0 0 10px">Así es el Teatro Antonio Banderas por dentro. Toca una foto para verla más grande.</p>
+    <div class="galeria">
+      <a class="foto alta" href="img/sala-vista-alta.webp" target="_blank" rel="noopener">
+        <img src="img/sala-vista-alta.webp" width="807" height="1075" loading="lazy" alt="Vista de la sala desde la parte alta: el escenario al fondo y las filas de butacas de platea">
+        <span>Vista desde el mezzanine</span>
+      </a>
+      <a class="foto" href="img/sala-desde-escenario.webp" target="_blank" rel="noopener">
+        <img src="img/sala-desde-escenario.webp" width="1200" height="675" loading="lazy" alt="La sala vista desde el escenario: platea y mezzanine al fondo">
+        <span>La sala desde el escenario</span>
+      </a>
+      <a class="foto" href="img/sala-platea-lateral.webp" target="_blank" rel="noopener">
+        <img src="img/sala-platea-lateral.webp" width="1200" height="675" loading="lazy" alt="Butacas de platea junto a una de las salidas laterales">
+        <span>Platea y salida lateral</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="card" id="recomendaciones" hidden>
+    <h2>Recomendaciones</h2>
+    <ul class="rec">
+      <li>Llega con al menos <strong>30 minutos de anticipación</strong> antes del inicio de la función.</li>
+      <li>No está permitido el ingreso de <strong>alimentos ni bebidas</strong> a la sala.</li>
+      <li>Mantén los <strong>celulares en silencio</strong> y evita el <strong>flash</strong> durante la función.</li>
+      <li>Considera el tiempo de <strong>tráfico y estacionamiento</strong> en la zona al planificar tu llegada.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-txt" id="bar-txt"></div>
+    <div class="bar-act">
+      <button class="btn" id="bar-cancel" type="button">Cancelar</button>
+      <a class="btn go" id="bar-go" href="#" target="_blank" rel="noopener">RESERVAR</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const TZ = 'America/Lima';
+  const $ = id => document.getElementById(id);
+  const soles = n => 'S/ ' + (Number.isInteger(n) ? n : n.toFixed(2));
+
+  function h(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function s(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function fmtFecha(iso, opts) { return new Intl.DateTimeFormat('es-PE', Object.assign({ timeZone: TZ }, opts)).format(new Date(iso)); }
+
+  let teatro = null, data = null;
+  let funcion = null, sel = [], zoom = 1;
+  const estados = {};           // funcion -> { id: estado }
+  let toastTimer = null;
+
+  function toast(msg) {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  // ---------- zonas y precios (todo sale del JSON) ----------
+  const zonaDe = fila => data.zonas.find(z => z.filas.indexOf(fila) >= 0) || null;
+  const enPreventa = () => !!data.meta.preventaHasta && Date.now() <= Date.parse(data.meta.preventaHasta);
+  function precioDe(fila) {
+    const z = zonaDe(fila); if (!z) return null;
+    const p = enPreventa() ? z.precioPreventa : z.precio;
+    return typeof p === 'number' ? p : null;
+  }
+  const colorDe = fila => { const z = zonaDe(fila); return z && z.color ? z.color : null; };
+  const butacaPorId = {};
+
+  function totalSel() {
+    let t = 0;
+    for (const id of sel) { const p = precioDe(butacaPorId[id].fila); if (p == null) return null; t += p; }
+    return t;
+  }
+
+  // ---------- carga ----------
+  async function getJson(url) {
+    const r = await fetch(url + (url.indexOf('?') < 0 ? '?t=' : '&t=') + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(url + ' → HTTP ' + r.status);
+    return r.json();
+  }
+  function indexarEstados() {
+    for (const f of data.funciones) {
+      const m = {}; for (const a of (data.asientos[f.id] || [])) m[a.id] = a.estado;
+      estados[f.id] = m;
+    }
+  }
+  async function init() {
+    try {
+      [teatro, data] = await Promise.all([getJson('teatro.json'), getJson('asientos.json')]);
+    } catch (e) {
+      const box = h('div', { class: 'err' }, 'No se pudo cargar el mapa de asientos. Revisa tu conexión e inténtalo de nuevo.');
+      const b = h('button', { class: 'btn', type: 'button' }, 'Reintentar'); b.style.marginTop = '10px';
+      b.addEventListener('click', () => location.reload());
+      box.appendChild(document.createElement('br')); box.appendChild(b);
+      $('app').replaceChildren(box); return;
+    }
+    teatro.butacas.forEach(b => { butacaPorId[b.id] = b; });
+    indexarEstados();
+    const hash = location.hash.replace('#', '');
+    funcion = (data.funciones.find(f => f.id === hash) || data.funciones[0]).id;
+    construir();
+    setInterval(refrescar, 60000);
+    setInterval(actualizarCuenta, 30000);
+  }
+
+  // Si todas las funciones son el mismo día, la fecha se muestra una sola vez arriba y las pestañas solo llevan la hora.
+  const diaDe = iso => fmtFecha(iso, { year: 'numeric', month: 'numeric', day: 'numeric' });
+  function unicaFecha() {
+    const fs = data.funciones;
+    if (!fs.length || fs.some(f => diaDe(f.inicio) !== diaDe(fs[0].inicio))) return null;
+    const t = fmtFecha(fs[0].inicio, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(/,/g, '');
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function etiquetaTab(f) {
+    if (!unicaFecha()) return f.etiqueta;
+    return fmtFecha(f.inicio, { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s*([ap])\.?\s*m\.?/i, ' $1m').toLowerCase();
+  }
+
+  // ---------- construcción de la página ----------
+  function construir() {
+    const m = data.meta;
+    const lugar = $('lugar'); lugar.textContent = '';
+    lugar.appendChild(h('span', null, m.teatro));
+    lugar.appendChild(h('span', null, m.direccion));
+    const sp = h('span');
+    sp.appendChild(h('a', { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.teatro + ', ' + m.direccion), target: '_blank', rel: 'noopener' }, 'Ver en el mapa'));
+    lugar.appendChild(sp);
+    const fe = $('fecha'); fe.textContent = unicaFecha() || ''; fe.hidden = !fe.textContent;
+
+    const app = $('app');
+    if (!m.ventaAbierta) {
+      const c = h('div', { class: 'card cerrada' });
+      c.appendChild(h('h2', null, 'La venta de entradas ha finalizado'));
+      c.appendChild(h('p', { class: 'sub' }, '¡Gracias por acompañarnos!'));
+      app.replaceChildren(c); return;
+    }
+    $('sala').hidden = false;
+    $('recomendaciones').hidden = false;
+
+    const frag = document.createDocumentFragment();
+    frag.appendChild(h('div', { class: 'card count', id: 'cuenta' }));
+    frag.appendChild(tablaPrecios());
+
+    const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'Función' });
+    for (const f of data.funciones) {
+      const t = h('button', { class: 'tab', type: 'button', role: 'tab', 'data-f': f.id, 'aria-label': 'Función ' + f.etiqueta }, etiquetaTab(f));
+      t.addEventListener('click', () => cambiarFuncion(f.id));
+      tabs.appendChild(t);
+    }
+    frag.appendChild(tabs);
+
+    const tools = h('div', { class: 'maptools' });
+    tools.appendChild(h('span', null, 'Toca un asiento libre para seleccionarlo'));
+    const z = h('div', { class: 'zoom' });
+    [['−', 'Alejar', -0.5], ['+', 'Acercar', 0.5]].forEach(([txt, lbl, d]) => {
+      const b = h('button', { class: 'zbtn', type: 'button', 'aria-label': lbl }, txt);
+      b.addEventListener('click', () => setZoom(zoom + d)); z.appendChild(b);
+    });
+    tools.appendChild(z);
+    frag.appendChild(tools);
+
+    frag.appendChild(h('div', { class: 'mapa-wrap', id: 'mapa-wrap' }));
+    frag.appendChild(h('div', { class: 'legend', id: 'leyenda' }));
+    frag.appendChild(h('p', { class: 'upd', id: 'upd' }));
+    app.replaceChildren(frag);
+
+    zoom = 1;   // mapa completo visible; el zoom (+/−) solo desplaza en horizontal
+    dibujarMapa();
+    pintarEstados();
+    marcarTabs();
+    actualizarCuenta();
+    actualizarBarra();
+    centrarMapa();
+  }
+
+  // ["A","B","C"] -> "filas A–C"; si no son consecutivas, las lista.
+  function rangoFilas(filas) {
+    const o = teatro.filas, v = filas.slice().sort((a, b) => o[a].orden - o[b].orden);
+    if (v.length === 1) return 'fila ' + v[0];
+    const corrido = v.every((f, i) => i === 0 || o[f].orden === o[v[i - 1]].orden + 1);
+    return 'filas ' + (corrido ? v[0] + '–' + v[v.length - 1] : v.join(', '));
+  }
+
+  function tablaPrecios() {
+    const c = h('div', { class: 'card' });
+    c.appendChild(h('h2', null, 'Precios'));
+    if (!data.zonas.length) {
+      c.appendChild(h('p', { class: 'nota' }, 'Precios por confirmar.'));
+      return c;
+    }
+    const t = h('table', { class: 'precios' });
+    const hr = h('tr'); ['Zona', 'Preventa', 'Normal'].forEach((x, i) => hr.appendChild(h('th', i ? { class: 'num' } : null, x)));
+    t.appendChild(hr);
+    for (const z of data.zonas) {
+      const tr = h('tr'), td = h('td');
+      if (z.color) { const dot = h('span', { class: 'dot' }); dot.style.background = z.color; td.appendChild(dot); }
+      td.appendChild(h('strong', null, z.nombre));
+      td.appendChild(document.createTextNode(' · ' + rangoFilas(z.filas))); tr.appendChild(td);
+      tr.appendChild(h('td', { class: 'num' }, typeof z.precioPreventa === 'number' ? soles(z.precioPreventa) : 'Por confirmar'));
+      tr.appendChild(h('td', { class: 'num' }, typeof z.precio === 'number' ? soles(z.precio) : 'Por confirmar'));
+      t.appendChild(tr);
+    }
+    c.appendChild(t);
+    if (data.meta.preventaHasta) c.appendChild(h('p', { class: 'nota' }, 'Preventa hasta el ' + fmtFecha(data.meta.preventaHasta, { day: 'numeric', month: 'long', year: 'numeric' }) + '.'));
+    return c;
+  }
+
+  function actualizarCuenta() {
+    const el = $('cuenta'); if (!el) return;
+    const m = data.meta;
+    el.textContent = '';
+    if (m.preventaHasta && enPreventa()) {
+      const ms = Date.parse(m.preventaHasta) - Date.now();
+      const d = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4);
+      el.appendChild(document.createTextNode('Preventa: faltan '));
+      el.appendChild(h('strong', null, (d ? d + ' d ' : '') + hh + ' h ' + mm + ' min'));
+    } else if (m.preventaHasta) {
+      el.appendChild(document.createTextNode('La preventa terminó · rige el precio normal'));
+    } else {
+      el.appendChild(document.createTextNode('Elige tu función y tus asientos'));
+    }
+  }
+
+  // ---------- fondo de color por zona ----------
+  // Cada zona es una banda que cubre sus filas de lado a lado. El límite entre dos zonas sigue la
+  // inclinación de las alas (punto medio entre la última fila de arriba y la primera de abajo);
+  // entre mezzanine y platea el límite es la baranda.
+  function fondosZonas(svg) {
+    const W = teatro.viewBox[2], H = teatro.viewBox[3], bw = teatro.butaca.w, bh = teatro.butaca.h;
+    const zonas = data.zonas.filter(z => z.color && z.filas.length);
+    if (!zonas.length) return;
+    const centros = fila => teatro.butacas.filter(b => b.fila === fila).map(b => [b.x + bw / 2, b.y + bh / 2]).sort((a, b) => a[0] - b[0]);
+    const yEn = (pts, x) => {             // y de una fila en la posición x (interpolado; plano más allá de los extremos)
+      if (x <= pts[0][0]) return pts[0][1];
+      for (let i = 1; i < pts.length; i++) if (x <= pts[i][0]) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
+      return pts[pts.length - 1][1];
+    };
+    const mediaY = fila => { const p = centros(fila); return p.reduce((a, q) => a + q[1], 0) / p.length; };
+    const info = zonas.map(z => {
+      const filas = z.filas.slice().sort((a, b) => mediaY(a) - mediaY(b));   // de arriba hacia abajo
+      return { z, arriba: filas[0], abajo: filas[filas.length - 1], y: mediaY(filas[0]) };
+    }).sort((a, b) => a.y - b.y);
+    const baranda = teatro.decor.find(d => d.tipo === 'baranda');
+    const escenario = teatro.decor.find(d => d.tipo === 'escenario');
+    const GAP = 1.6, X0 = -1, X1 = W - 4;
+    const topEdge = H > 0 ? 3 : 0, botEdge = escenario ? escenario.y - 4 : H - 3;
+
+    // límite entre la zona de arriba y la de abajo, como función de x
+    function limite(a, b) {
+      const fa = teatro.filas[a.abajo].seccion, fb = teatro.filas[b.arriba].seccion;
+      if (fa !== fb && baranda) { const y = baranda.y + baranda.h / 2; return { pts: [[X0, y], [X1, y]], plano: true }; }
+      const pa = centros(a.abajo), pb = centros(b.arriba);
+      const xs = [...new Set([X0, X1, ...pa.map(p => p[0]), ...pb.map(p => p[0])])].sort((p, q) => p - q);
+      return { pts: xs.map(x => [x, (yEn(pa, x) + yEn(pb, x)) / 2 + bh / 2 + 0]), plano: false };
+    }
+    const g = s('g', { 'aria-hidden': 'true' });
+    info.forEach((it, i) => {
+      const sup = i === 0 ? [[X0, topEdge], [X1, topEdge]] : limite(info[i - 1], it).pts.map(p => [p[0], p[1] + GAP]);
+      const inf = i === info.length - 1 ? [[X0, botEdge], [X1, botEdge]] : limite(it, info[i + 1]).pts.map(p => [p[0], p[1] - GAP]);
+      const poly = sup.concat(inf.slice().reverse()).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      g.appendChild(s('polygon', { points: poly, fill: it.z.color, 'fill-opacity': .2, stroke: it.z.color, 'stroke-opacity': .5, 'stroke-width': 1, 'stroke-linejoin': 'round' }));
+      // leyenda lateral del bloque (como en Frozen): franja de color a la izquierda con el nombre,
+      // las filas y el precio vigente; queda fuera del plano para no tapar las salidas laterales
+      const yTop = sup[0][1], yBot = inf[0][1], cx = X0 - 11, cy = (yTop + yBot) / 2;
+      g.appendChild(s('rect', { x: X0 - 20, y: yTop, width: 18, height: yBot - yTop, rx: 4, fill: it.z.color, 'fill-opacity': .92 }));
+      const p = precioDe(it.arriba);
+      const txt = it.z.nombre.toUpperCase() + ' · ' + rangoFilas(it.z.filas).replace(/^filas? /, 'FILAS ') + (p != null ? ' · ' + soles(p) : '');
+      g.appendChild(s('text', { class: 'zona-vert', x: cx, y: cy, transform: 'rotate(-90 ' + cx + ' ' + cy + ')' }, txt));
+    });
+    svg.appendChild(g);
+  }
+
+  // ---------- mapa SVG ----------
+  function dibujarMapa() {
+    const vb = teatro.viewBox, bw = teatro.butaca.w, bh = teatro.butaca.h;
+    const svg = s('svg', { class: 'mapa', viewBox: [-24, 0, vb[2] + 24, vb[3]].join(' '), role: 'group', 'aria-label': 'Mapa de asientos del teatro' });
+    svg.style.setProperty('--zoom', zoom);
+    fondosZonas(svg);   // primero: queda detrás de todo lo demás
+    const decorFill = { salida: '#3b3150', escenario: '#b8932f', baranda: '#17102a', cabina: 'none', aforo: 'none' };
+    for (const d of teatro.decor) {
+      if (d.tipo === 'aforo') continue;
+      svg.appendChild(s('rect', { x: d.x, y: d.y, width: d.w, height: d.h, rx: 1.5, fill: decorFill[d.tipo] || 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': .5 }));
+      const cx = d.x + d.w / 2, cy = d.y + d.h / 2;
+      const t = s('text', { class: 'decor-txt', x: cx, y: cy }, d.texto);
+      if (d.h > d.w * 1.5) t.setAttribute('transform', 'rotate(-90 ' + cx + ' ' + cy + ')');
+      svg.appendChild(t);
+    }
+    for (const e of teatro.especiales) {
+      const g = s('g', { 'aria-hidden': 'true' });
+      g.appendChild(s('rect', { x: e.x, y: e.y, width: e.w, height: e.h, rx: 1.5, fill: e.tipo === 'D' ? 'var(--silla)' : 'var(--nodisp)' }));
+      if (e.tipo === 'D') g.appendChild(s('text', { class: 'decor-txt', x: e.x + e.w / 2, y: e.y + e.h / 2 }, 'D'));
+      svg.appendChild(g);
+    }
+    for (const l of teatro.etiquetas) {
+      const t = s('text', { class: 'zona-lbl', x: l.x, y: l.y }, l.texto);
+      if (l.texto === 'MEZZANINE') t.appendChild(s('tspan', { class: 'zona-sub', x: l.x, dy: 9 }, '(segundo nivel)'));
+      svg.appendChild(t);
+    }
+
+    // letras de fila a ambos lados de cada fila
+    const porFila = {};
+    for (const b of teatro.butacas) (porFila[b.fila] = porFila[b.fila] || []).push(b);
+    for (const f in porFila) {
+      const xs = porFila[f].map(b => b.x), l = porFila[f].reduce((a, b) => a.x < b.x ? a : b), r = porFila[f].reduce((a, b) => a.x > b.x ? a : b);
+      svg.appendChild(s('text', { class: 'fila-lbl', x: l.x - 6, y: l.y + bh / 2 }, f));
+      svg.appendChild(s('text', { class: 'fila-lbl', x: r.x + bw + 6, y: r.y + bh / 2 }, f));
+    }
+
+    for (const b of teatro.butacas) {
+      const g = s('g', { class: 'seat', role: 'button', tabindex: 0, 'data-id': b.id });
+      g.appendChild(s('rect', { x: b.x, y: b.y, width: bw, height: bh, rx: 2 }));
+      g.appendChild(s('text', { x: b.x + bw / 2, y: b.y + bh / 2 + 2.3 }, String(b.numero)));
+      g.addEventListener('click', () => clickAsiento(b.id));
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); clickAsiento(b.id); } });
+      svg.appendChild(g);
+    }
+    $('mapa-wrap').replaceChildren(svg);
+  }
+
+  function etiquetaEstado(est) { return est === 'reserva' ? 'reservado' : est === 'ocupado' ? 'vendido' : est ? 'no disponible' : 'libre'; }
+
+  function pintarEstados() {
+    const m = estados[funcion] || {};
+    document.querySelectorAll('.seat').forEach(g => {
+      const id = g.getAttribute('data-id'), b = butacaPorId[id], est = m[id];
+      const sel_ = sel.indexOf(id) >= 0;
+      g.setAttribute('class', 'seat' + (est ? ' ' + est : '') + (sel_ ? ' sel' : ''));
+      const p = precioDe(b.fila), z = zonaDe(b.fila);
+      let label = 'Fila ' + b.fila + ', butaca ' + b.numero + (z ? ', ' + z.nombre : '') + ': ' + (sel_ ? 'seleccionado' : etiquetaEstado(est));
+      if (!est && p != null) label += ', ' + soles(p);
+      g.setAttribute('aria-label', label);
+      g.setAttribute('aria-pressed', sel_ ? 'true' : 'false');
+      if (est) { g.setAttribute('aria-disabled', 'true'); g.setAttribute('tabindex', '-1'); }
+      else { g.removeAttribute('aria-disabled'); g.setAttribute('tabindex', '0'); }
+    });
+    const lib = teatro.butacas.length - Object.keys(m).length;
+    const res = Object.values(m).filter(e => e === 'reserva').length;
+    const ocu = Object.values(m).filter(e => e === 'ocupado').length;
+    const l = $('leyenda');
+    if (l) {
+      l.textContent = '';
+      const items = [
+        ['sw', 'var(--libre)', 'Libre (' + lib + ')'], ['sw', 'var(--reserva)', 'Reservado (' + res + ')'],
+        ['sw', 'var(--ocupado)', 'Vendido (' + ocu + ')'], ['sw', 'var(--sel)', 'Seleccionado'],
+        ['sw', 'var(--silla)', 'D: silla de ruedas (no seleccionable)'], ['sw', 'var(--nodisp)', 'No disponible']
+      ];
+      for (const [cls, col, txt] of items) {
+        const sp = h('span'); const sw = h('span', { class: cls }); if (col) sw.style.background = col;
+        sp.appendChild(sw); sp.appendChild(document.createTextNode(txt)); l.appendChild(sp);
+      }
+      // zonas: el fondo de color que rodea a cada butaca
+      const zonasLeyenda = data.zonas.filter(z => z.color);
+      if (zonasLeyenda.length) {
+        const fila = h('div', { class: 'leg-zonas' });
+        fila.appendChild(h('b', null, 'Zonas (color de fondo):'));
+        for (const z of zonasLeyenda) {
+          const sp = h('span'); const sw = h('span', { class: 'sw' }); sw.style.background = z.color;
+          sp.appendChild(sw); sp.appendChild(document.createTextNode(z.nombre + ' (' + rangoFilas(z.filas).replace('filas ', '').replace('fila ', '') + ')'));
+          fila.appendChild(sp);
+        }
+        l.appendChild(fila);
+      }
+    }
+  }
+
+  function clickAsiento(id) {
+    const est = (estados[funcion] || {})[id];
+    if (est) { toast('Ese asiento no está disponible'); return; }
+    const i = sel.indexOf(id);
+    if (i >= 0) sel.splice(i, 1);
+    else {
+      const max = data.meta.maxPorCompra || 10;
+      if (sel.length >= max) { toast('Máximo ' + max + ' asientos por compra'); return; }
+      sel.push(id);
+    }
+    pintarEstados(); marcarTabs(); actualizarBarra();
+  }
+
+  function marcarTabs() {
+    document.querySelectorAll('.tab').forEach(t => {
+      const on = t.getAttribute('data-f') === funcion;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.disabled = sel.length > 0 && !on;
+    });
+  }
+  function cambiarFuncion(id) {
+    if (id === funcion) return;
+    if (sel.length) { toast('Termina o cancela tu selección para cambiar de función'); return; }
+    funcion = id; history.replaceState(null, '', '#' + id);
+    pintarEstados(); marcarTabs();
+  }
+
+  // ---------- zoom ----------
+  function setZoom(z) {
+    const wrap = $('mapa-wrap'), svg = wrap.querySelector('svg');
+    const antesX = (wrap.scrollLeft + wrap.clientWidth / 2) / svg.clientWidth;
+    zoom = Math.max(1, Math.min(3.5, z));
+    svg.style.setProperty('--zoom', zoom);
+    wrap.scrollLeft = antesX * svg.clientWidth - wrap.clientWidth / 2;
+  }
+  // El mapa se muestra completo a lo alto (sin scroll vertical); con zoom solo se desplaza en horizontal.
+  function centrarMapa() {
+    const wrap = $('mapa-wrap'), svg = wrap.querySelector('svg');
+    wrap.scrollLeft = (svg.clientWidth - wrap.clientWidth) / 2;
+  }
+
+  // ---------- barra de reserva / WhatsApp ----------
+  function mensajeWhatsapp() {
+    const f = data.funciones.find(x => x.id === funcion);
+    const orden = teatro.filas;
+    const ids = sel.slice().sort((a, b) => orden[butacaPorId[a].fila].orden - orden[butacaPorId[b].fila].orden || butacaPorId[a].numero - butacaPorId[b].numero);
+    const lineas = ids.map(id => {
+      const b = butacaPorId[id], z = zonaDe(b.fila), p = precioDe(b.fila);
+      return '- Fila ' + b.fila + ', Butaca ' + b.numero + (z ? ' (' + z.nombre + ')' : '') + ' — ' + (p != null ? soles(p) : 'precio por confirmar');
+    }).join('\n');
+    const t = totalSel();
+    return 'Hola, quiero reservar los siguientes asientos para ' + data.meta.evento + ', función del ' + f.etiqueta + ':\n' + lineas +
+      '\n\nTotal: ' + sel.length + (sel.length === 1 ? ' asiento' : ' asientos') + ' — ' + (t != null ? soles(t) : 'por confirmar');
+  }
+
+  function actualizarBarra() {
+    const bar = $('bar'), txt = $('bar-txt'), go = $('bar-go');
+    if (!sel.length) { bar.classList.remove('show'); return; }
+    const f = data.funciones.find(x => x.id === funcion), t = totalSel();
+    txt.textContent = '';
+    txt.appendChild(h('strong', null, String(sel.length)));
+    txt.appendChild(document.createTextNode(sel.length === 1 ? ' asiento seleccionado — ' : ' asientos seleccionados — '));
+    txt.appendChild(document.createTextNode(f.etiqueta));
+    txt.appendChild(document.createElement('br'));
+    txt.appendChild(document.createTextNode(t != null ? 'Total ' : 'Precio '));
+    txt.appendChild(h('strong', null, t != null ? soles(t) : 'por confirmar'));
+    const num = String(data.meta.whatsapp || '').replace(/\D/g, '');
+    if (num) {
+      go.hidden = false;
+      go.textContent = t != null ? 'RESERVAR · ' + soles(t) : 'RESERVAR';
+      go.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(mensajeWhatsapp());
+    } else {
+      go.hidden = true;
+      txt.appendChild(document.createElement('br'));
+      txt.appendChild(document.createTextNode('Pronto abriremos las reservas.'));
+    }
+    bar.classList.add('show');
+  }
+  $('bar-cancel').addEventListener('click', () => { sel = []; pintarEstados(); marcarTabs(); actualizarBarra(); });
+
+  // ---------- refresco sin recargar ----------
+  async function refrescar() {
+    if (document.hidden || !data || !data.meta.ventaAbierta) return;
+    try {
+      const nuevo = await getJson('asientos.json');
+      data = nuevo; indexarEstados();
+      const antes = sel.length;
+      sel = sel.filter(id => !(estados[funcion] || {})[id]);
+      if (sel.length < antes) toast('Algunos asientos que elegiste ya no están disponibles');
+      pintarEstados(); marcarTabs(); actualizarBarra(); actualizarCuenta();
+      if (!data.meta.ventaAbierta) construir();
+    } catch (e) { /* se reintenta en el próximo ciclo */ }
+    const u = $('upd');
+    if (u && data) u.textContent = 'Actualizado: ' + fmtFecha(data.meta.ultimaActualizacion || Date.now(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+
+  init().then(() => {
+    const u = $('upd');
+    if (u && data) u.textContent = 'Actualizado: ' + fmtFecha(data.meta.ultimaActualizacion || Date.now(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  });
+})();
+</script>
+</body>
+</html>

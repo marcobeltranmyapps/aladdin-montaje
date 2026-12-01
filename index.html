@@ -26,10 +26,22 @@
     background: #2a0f4a radial-gradient(ellipse at 50% 42%, #6e34a0 0%, #4a2278 42%, #24103f 100%);
   }
   .logo { display: block; width: min(88vw, 680px); height: auto; filter: drop-shadow(0 10px 30px rgba(20, 6, 40, 0.55)); }
+  .comprar {
+    position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    z-index: 10; white-space: nowrap; text-decoration: none;
+    font: 700 17px/1 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: .3px;
+    color: #2a1048; background: #e8b84a; padding: 16px 34px; border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(15, 4, 30, .5), inset 0 1px 0 rgba(255, 255, 255, .45);
+    transition: transform .15s, background .15s;
+  }
+  .comprar:hover { background: #f2c85e; transform: translateX(-50%) translateY(-2px); }
+  .comprar:active { transform: translateX(-50%) scale(.97); }
+  .comprar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 </style>
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Aladdin y la lámpara maravillosa</h1>
 <img class="logo" src="assets/logo-aladdin.webp" alt="Aladdin y la Lámpara Maravillosa" width="1400" height="803">
+<a class="comprar" href="entradas/">Comprar entradas</a>
 </body>
 </html>

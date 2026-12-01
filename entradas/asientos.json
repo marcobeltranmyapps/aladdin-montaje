@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "evento": "Aladdin y la lámpara maravillosa",
+  "teatro": "Teatro Antonio Banderas — Centro Español",
+  "direccion": "Av. Salaverry 1910, Jesús María, Lima",
+  "ventaAbierta": true,
+  "maxPorCompra": 10,
+  "preventaHasta": "2027-02-13T23:59:59-05:00",
+  "whatsapp": "51977698232",
+  "yape": {
+   "numero": "",
+   "titular": ""
+  },
+  "ultimaActualizacion": "2026-12-01T14:19:01-05:00"
+ },
+ "funciones": [
+  {
+   "id": "4pm",
+   "etiqueta": "Sábado 20 de febrero · 4:00 pm",
+   "inicio": "2027-02-20T16:00:00-05:00"
+  },
+  {
+   "id": "7pm",
+   "etiqueta": "Sábado 20 de febrero · 7:00 pm",
+   "inicio": "2027-02-20T19:00:00-05:00"
+  }
+ ],
+ "zonas": [
+  {
+   "id": "palacio",
+   "nombre": "Palacio",
+   "color": "#9b6ae0",
+   "filas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "precio": 65,
+   "precioPreventa": 55
+  },
+  {
+   "id": "agrabah",
+   "nombre": "Agrabah",
+   "color": "#3a9ae0",
+   "filas": [
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+   ],
+   "precio": 55,
+   "precioPreventa": 45
+  },
+  {
+   "id": "dunas",
+   "nombre": "Dunas",
+   "color": "#cdb98f",
+   "filas": [
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R"
+   ],
+   "precio": 45,
+   "precioPreventa": 35
+  }
+ ],
+ "asientos": {
+  "4pm": [],
+  "7pm": []
+ }
+}
