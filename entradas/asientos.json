@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-02T08:00:28-05:00"
+  "ultimaActualizacion": "2026-12-02T09:47:36-05:00"
  },
  "funciones": [
   {
@@ -164,6 +164,22 @@
    }
   ],
   "7pm": [
+   {
+    "id": "4A",
+    "estado": "ocupado"
+   },
+   {
+    "id": "5A",
+    "estado": "ocupado"
+   },
+   {
+    "id": "6A",
+    "estado": "ocupado"
+   },
+   {
+    "id": "7A",
+    "estado": "ocupado"
+   },
    {
     "id": "8A",
     "estado": "ocupado"
