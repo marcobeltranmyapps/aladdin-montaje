@@ -11,6 +11,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <style>
+  /* vistazo de la sala: dos columnas, una por función (solo visual) */
+  .sala { margin: 18px 0 4px; }
+  .sala-ley { display: flex; justify-content: center; gap: 16px; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 10px; }
+  .sala-ley i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sala-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .sala-c { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 10px 14px; text-align: center; min-width: 0; }
+  .sala-t { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+  .sala-c svg { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+  .sala-p { height: 6px; border-radius: 6px; background: var(--surface-2); margin: 12px auto 8px; max-width: 230px; overflow: hidden; }
+  .sala-p i { display: block; height: 100%; border-radius: 6px; background: #d9363e; transition: width .4s; }
+  .sala-n { font-size: 12.5px; color: var(--ink-soft); line-height: 1.4; } .sala-n b { color: var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
   .chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; font-size: 13px; color: var(--ink-soft); }
   .chip b { display: block; font-family: var(--font-display); font-size: 24px; color: var(--ink); line-height: 1.1; }
@@ -93,12 +104,56 @@
   }
   function fmtFecha(iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'short', timeStyle: 'short' }); }
 
-  fetch('data/manifiesto.json?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(dibujar)
+  function getJson(url) { return fetch(url + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+
+  // el mapa de la sala es solo un adorno visual: si no carga, el manifiesto se muestra igual
+  Promise.all([getJson('data/manifiesto.json'), getJson('../entradas/teatro.json').catch(function () { return null; })])
+    .then(function (r) { dibujar(r[0], r[1]); })
     .catch(function () { app.replaceChildren(el('div', 'err', 'No se pudo cargar el manifiesto. Revisa tu conexión e inténtalo de nuevo.')); });
 
-  function dibujar(d) {
+  // Vistazo general de la sala por función: dos columnas, una por función (solo visual, no es interactivo)
+  var NS = 'http://www.w3.org/2000/svg', COL = { libre: '#35b25c', reserva: '#f28c1e', ocupado: '#d9363e' };
+  function sv(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function vistazoSala(d, teatro) {
+    var wrap = el('section', 'sala'); wrap.setAttribute('aria-label', 'Ocupación de la sala por función');
+    var leyenda = el('div', 'sala-ley');
+    [['ocupado', 'Vendido'], ['reserva', 'Reservado'], ['libre', 'Libre']].forEach(function (x) {
+      var s = el('span'); var sw = el('i'); sw.style.background = COL[x[0]]; s.appendChild(sw); s.appendChild(document.createTextNode(x[1])); leyenda.appendChild(s);
+    });
+    var grid = el('div', 'sala-grid');
+    var bw = teatro.butaca.w, bh = teatro.butaca.h, vb = teatro.viewBox, esc = (teatro.decor || []).find(function (x) { return x.tipo === 'escenario'; });
+    d.funciones.forEach(function (f) {
+      var estado = {}; (d.ventas[f.id] || []).forEach(function (v) { estado[v.numero + v.fila] = v.estado; });
+      var vend = 0, res = 0;
+      teatro.butacas.forEach(function (b) { var e = estado[b.id]; if (e === 'ocupado') vend++; else if (e === 'reserva') res++; });
+      var total = teatro.butacas.length, libres = total - vend - res, pct = Math.round(vend / total * 100);
+
+      var svg = sv('svg', { viewBox: [vb[0], vb[1], vb[2], vb[3] + 6].join(' '), role: 'img', 'aria-label': 'Sala de la función ' + f.etiqueta + ': ' + vend + ' vendidos, ' + res + ' reservados, ' + libres + ' libres' });
+      teatro.butacas.forEach(function (b) {
+        var e = estado[b.id], c = e === 'ocupado' ? COL.ocupado : e === 'reserva' ? COL.reserva : COL.libre;
+        svg.appendChild(sv('rect', { x: b.x, y: b.y, width: bw, height: bh, rx: 2.5, fill: c, 'fill-opacity': e ? 1 : 0.28 }));
+      });
+      (teatro.especiales || []).forEach(function (s) { if (s.tipo === 'D') svg.appendChild(sv('rect', { x: s.x, y: s.y, width: s.w, height: s.h, rx: 2, fill: '#1b78a6', 'fill-opacity': 0.5 })); });
+      if (esc) {
+        svg.appendChild(sv('rect', { x: esc.x, y: esc.y, width: esc.w, height: esc.h + 6, rx: 6, fill: '#a63fc0' }));
+        var tx = sv('text', { x: esc.x + esc.w / 2, y: esc.y + (esc.h + 6) / 2, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-size': 13, 'font-weight': 700, 'letter-spacing': 3 });
+        tx.textContent = 'ESCENARIO'; svg.appendChild(tx);
+      }
+
+      var card = el('div', 'sala-c');
+      card.appendChild(el('div', 'sala-t', f.etiqueta.indexOf('·') >= 0 ? f.etiqueta.split('·').pop().trim() : f.etiqueta));
+      card.appendChild(svg);
+      var bar = el('div', 'sala-p'), fill = el('i'); fill.style.width = pct + '%'; bar.appendChild(fill); card.appendChild(bar);
+      var n = el('div', 'sala-n'); n.appendChild(el('b', null, vend + ' vendidos'));
+      n.appendChild(document.createTextNode(' · ' + res + ' reservados · ' + libres + ' libres (' + pct + ' % de ' + total + ')'));
+      card.appendChild(n);
+      grid.appendChild(card);
+    });
+    wrap.appendChild(leyenda); wrap.appendChild(grid);
+    return wrap;
+  }
+
+  function dibujar(d, teatro) {
     var zonaDe = function (fila) { var z = (d.zonas || []).find(function (z) { return z.filas.indexOf(fila) >= 0; }); return z ? z.nombre : ''; };
     var roster = d.roster || [];
     var rosterVis = {}; roster.forEach(function (n) { rosterVis[norm(n)] = n; });
@@ -179,6 +234,7 @@
 
     // --- cabecera: totales, buscador y enlaces ---
     var head = document.createDocumentFragment();
+    if (teatro && teatro.butacas) head.appendChild(vistazoSala(d, teatro));
     var chips = el('div', 'chips');
     [['', tot.total, 'entradas'], ['pag', tot.pagadas, 'pagadas'], ['res', tot.reservadas, 'reservadas'], ['', tot.conadis, 'Conadis / bloqueados']].forEach(function (c) {
       var ch = el('div', 'chip ' + c[0]); ch.appendChild(el('b', null, String(c[1]))); ch.appendChild(document.createTextNode(c[2])); chips.appendChild(ch);
