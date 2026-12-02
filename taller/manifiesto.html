@@ -29,8 +29,13 @@
   table.m th.part { width: 27%; text-align: left; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--ink); background: transparent; border-right: 1px solid var(--border); }
   .pn { font-weight: 700; } .pm { font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
   td.pag { color: var(--teal); font-weight: 600; } td.res { color: var(--brass); font-weight: 600; }
-  .f { opacity: .8; font-weight: 500; }
-  .z { font-size: 11px; font-weight: 500; color: var(--ink-soft); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 5px; margin: 0 2px; }
+  .ln { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 8px; }
+  /* en pantallas angostas la zona va arriba de la fila (sin la barra) para no partir la línea a la mitad */
+  @media (max-width: 640px) { .ln { flex-direction: column; gap: 0; } .bar-v { display: none; } .zn { font-size: 12px; } }
+  .ln + .ln { margin-top: 3px; }
+  .zn { color: var(--ink-soft); font-weight: 500; white-space: nowrap; }
+  .bar-v { color: var(--border-strong); font-weight: 400; }
+  .fl { font-weight: 700; white-space: nowrap; }
   .nada, .mini { color: var(--ink-faint); font-weight: 400; } .mini { font-size: 12px; }
   .cond { color: var(--ink-soft); font-size: 13px; margin: 8px 2px 0; }
   .vacio { display: none; color: var(--ink-soft); padding: 14px 2px; }
@@ -103,9 +108,10 @@
       var box = document.createDocumentFragment(), porFila = {}, orden = [];
       seats.forEach(function (s) { if (!porFila[s.fila]) { porFila[s.fila] = []; orden.push(s.fila); } porFila[s.fila].push(s.numero); });
       orden.forEach(function (fila) {
-        var line = el('div'); line.appendChild(el('span', 'f', 'Fila ' + fila));
-        var z = zonaDe(fila); if (z) { line.appendChild(document.createTextNode(' ')); line.appendChild(el('span', 'z', z)); }
-        line.appendChild(el('span', 'f', ':')); line.appendChild(document.createTextNode(' ' + rangos(porFila[fila])));
+        // "Zona: Palacio | Fila A: 4–15" (la zona a la izquierda)
+        var line = el('div', 'ln'), z = zonaDe(fila);
+        if (z) { line.appendChild(el('span', 'zn', 'Zona: ' + z)); line.appendChild(el('span', 'bar-v', '|')); }
+        line.appendChild(el('span', 'fl', 'Fila ' + fila + ': ' + rangos(porFila[fila])));
         box.appendChild(line);
       });
       return box;
