@@ -22,8 +22,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;700&display=swap">
 <style>
   * { box-sizing: border-box; }
-  /* "proximity": se ajusta a cada pantalla al soltar, pero en pantallas bajas deja llegar al final de las páginas largas */
-  html { scroll-snap-type: y proximity; background: #24103f; }
+  /* cada pantalla se ajusta al alto disponible (ver el script del final), así que el scroll puede ir de página en página */
+  html { scroll-snap-type: y mandatory; background: #24103f; }
   body { margin: 0; font-family: 'Vazirmatn', 'Segoe UI', system-ui, -apple-system, sans-serif; color: #f6eefc; }
   /* cada "página" ocupa toda la pantalla y el scroll se detiene en ella (como en Frozen) */
   section {
@@ -47,11 +47,11 @@
   @media (prefers-reduced-motion: reduce) { .scroll-hint { animation: none; } html { scroll-behavior: auto; } }
 
   /* página 2: la historia */
-  .historia { height: auto; min-height: 100vh; min-height: 100svh; padding-top: 36px; padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
-  .historia-in { max-width: 34rem; text-align: center; }
-  .historia h2 { font: 700 clamp(26px, 5.5vw, 36px)/1.1 'Amiri', Georgia, serif; color: #e8b84a; margin: 0 0 10px; }
-  .historia h2::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; margin: 10px auto 0; background: #e8b84a; opacity: .8; }
-  .historia p { font-size: clamp(13px, 3.4vw, 15.5px); line-height: 1.55; margin: 0 0 clamp(8px, 1.8vh, 14px); color: #f1e8fa; }
+  .historia { padding-top: 36px; padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+  .historia-in { --k: 1; max-width: 34rem; text-align: center; }
+  .historia h2 { font: 700 calc(var(--k) * clamp(26px, 5.5vw, 36px))/1.1 'Amiri', Georgia, serif; color: #e8b84a; margin: 0 0 calc(var(--k) * 10px); }
+  .historia h2::after { content: ""; display: block; width: 56px; height: 3px; border-radius: 3px; margin: calc(var(--k) * 10px) auto 0; background: #e8b84a; opacity: .8; }
+  .historia p { font-size: calc(var(--k) * clamp(13px, 3.4vw, 15.5px)); line-height: 1.55; margin: 0 0 calc(var(--k) * clamp(8px, 1.8vh, 14px)); color: #f1e8fa; }
   .historia p:last-child { margin-bottom: 0; }
   .historia strong { color: #fff; }
 
@@ -160,17 +160,22 @@
 <a class="comprar" href="entradas/">Comprar entradas</a>
 
 <script>
-// Los detalles deben caber en el alto disponible (pantalla menos la zona del botón flotante):
-// si no caben, se reduce el factor --k de tamaños hasta que quepan. Solo si ni así caben, la página crece y se desplaza.
+// Cada página (historia y detalles) debe caber en el alto disponible: pantalla menos la zona del botón flotante.
+// Si no cabe, se reduce el factor --k de tamaños hasta que quepa; solo si ni así cabe, la página crece y se desplaza.
 (function () {
-  var sec = document.getElementById('detalles'), inn = sec.querySelector('.detalles-in');
+  var paginas = [['historia', '.historia-in'], ['detalles', '.detalles-in']].map(function (p) {
+    var sec = document.getElementById(p[0]); return { sec: sec, inn: sec.querySelector(p[1]) };
+  });
   function ajustar() {
-    sec.style.height = ''; sec.style.minHeight = '';
-    var cs = getComputedStyle(sec);
-    var disp = sec.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    var k = 1; inn.style.setProperty('--k', k);
-    while (inn.getBoundingClientRect().height > disp && k > 0.62) { k = Math.round((k - 0.02) * 100) / 100; inn.style.setProperty('--k', k); }
-    if (inn.getBoundingClientRect().height > disp) { sec.style.height = 'auto'; sec.style.minHeight = '100svh'; }
+    paginas.forEach(function (pg) {
+      var sec = pg.sec, inn = pg.inn;
+      sec.style.height = ''; sec.style.minHeight = '';
+      var cs = getComputedStyle(sec);
+      var disp = sec.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var k = 1; inn.style.setProperty('--k', k);
+      while (inn.getBoundingClientRect().height > disp && k > 0.62) { k = Math.round((k - 0.02) * 100) / 100; inn.style.setProperty('--k', k); }
+      if (inn.getBoundingClientRect().height > disp) { sec.style.height = 'auto'; sec.style.minHeight = '100svh'; }
+    });
   }
   var t; function pronto() { clearTimeout(t); t = setTimeout(ajustar, 80); }
   window.addEventListener('resize', pronto);
