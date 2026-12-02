@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-02T06:49:27-05:00",
+ "ultimaActualizacion": "2026-12-02T07:00:46-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -49,6 +49,7 @@
  ],
  "roster": [
   "Mateo Vizcarra",
+  "Rafaella Lovato",
   "Valentina Rojas"
  ],
  "ventas": {
@@ -160,6 +161,42 @@
     "participante": "Mateo Vizcarra",
     "fechaReserva": "",
     "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 8,
+    "estado": "ocupado",
+    "nombre": "Karina Lovato",
+    "participante": "Rafaella Lovato",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 9,
+    "estado": "ocupado",
+    "nombre": "Karina Lovato",
+    "participante": "Rafaella Lovato",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 10,
+    "estado": "ocupado",
+    "nombre": "Karina Lovato",
+    "participante": "Rafaella Lovato",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 11,
+    "estado": "ocupado",
+    "nombre": "Karina Lovato",
+    "participante": "Rafaella Lovato",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
    },
    {
     "fila": "C",
