@@ -1,10 +1,12 @@
 {
- "actualizado": "2026-12-02T00:43:20+00:00",
+ "actualizado": "2026-12-02T00:50:19+00:00",
  "canciones": [
   {
    "n": 1,
+   "slug": "a-mil-kilometros",
    "titulo": "A Mil Kilómetros",
    "interpretes": "Amaru Pérez y Rafaella Lovato",
+   "pagina": "/cancion/a-mil-kilometros/",
    "archivo": "01-a-mil-kilometros.mp3",
    "portada": "01-a-mil-kilometros.webp",
    "sinopsis": "Jasmine y Aladdin viven vidas opuestas: ella, encerrada tras los muros del palacio; él, esquivando guardias por las calles de Agrabah. Pero hoy descubren que, cada uno a su manera, se sienten atrapados. Entre confidencias imaginan huir juntos —seguir las estrellas, cruzar el mar y dejar todo atrás— rumbo a la libertad y a un lugar al que puedan llamar hogar.",

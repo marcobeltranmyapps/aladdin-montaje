@@ -5,8 +5,10 @@
  * el título se despliega hacia arriba un panel con la portada grande, los intérpretes, la sinopsis,
  * la barra de avance y, si hay más de una canción, anterior/siguiente y la lista.
  *
- * No descarga ningún audio hasta que alguien toca play. Recuerda la canción y el segundo (localStorage)
- * para retomarla si se recarga la página; los navegadores no dejan arrancar solos, así que queda en pausa.
+ * No descarga ningún audio hasta que alguien toca play. Recuerda la canción y el segundo (localStorage):
+ * al pasar de una página a otra (landing <-> entradas) o recargar, la retoma donde iba y, si estaba sonando,
+ * sigue sonando (hay un corte breve mientras carga la página). Si el navegador no deja arrancar solo
+ * (p. ej. iPhone), queda en pausa en ese punto y un toque en play basta.
  */
 (function () {
   'use strict';
@@ -15,6 +17,7 @@
   var KEY = 'b612.aladdin.player.v1';
   var LISTA = '/audio/playlist.json';
   var CARPETA = '/audio/';
+  var FRESCO_MS = 15000;   // si la página anterior se cerró hace menos de esto y sonaba, se reanuda sola
 
   var audio = new Audio();
   audio.preload = 'none';
@@ -28,7 +31,12 @@
     var t = Date.now();
     if (!forzar && t - ultimoGuardado < 1000) return;
     ultimoGuardado = t;
-    try { localStorage.setItem(KEY, JSON.stringify({ a: tracks[cur] && tracks[cur].archivo, t: Math.floor(audio.currentTime || 0) })); } catch (e) {}
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        a: tracks[cur] && tracks[cur].archivo, t: Math.floor((audio.currentTime || 0) * 10) / 10,
+        playing: !audio.paused && !audio.ended, ts: t
+      }));
+    } catch (e) {}
   }
 
   /* ---------- reproducción ---------- */
@@ -90,6 +98,28 @@
     } catch (e) {}
   }
 
+  /* ---------- compartir ---------- */
+  function enlaceCancion(p) { return location.origin + (p.pagina || '/'); }
+  function mostrarAviso(txt, ok) { if (!ui) return; ui.aviso.textContent = txt; ui.aviso.classList.toggle('ok', !!ok); if (ok) setTimeout(function () { if (ui.aviso.textContent === txt) ui.aviso.textContent = ''; }, 3500); }
+  function copiar(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+    return new Promise(function (ok, no) {
+      var t = document.createElement('textarea'); t.value = txt; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0;top:0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } t.remove();
+    });
+  }
+  function compartir() {
+    var p = tracks[cur]; if (!p) return;
+    var url = enlaceCancion(p);
+    var datos = { title: p.titulo + ' — Aladdin y la lámpara maravillosa', text: 'Escucha “' + p.titulo + '”, del musical Aladdin y la lámpara maravillosa (B612 Audiovisual).', url: url };
+    if (navigator.share) {
+      navigator.share(datos).catch(function (e) { if (e && e.name === 'AbortError') return; copiar(url).then(function () { mostrarAviso('Enlace copiado', true); }, function () { mostrarAviso(url); }); });
+    } else {
+      copiar(url).then(function () { mostrarAviso('Enlace copiado: ' + url, true); }, function () { mostrarAviso('Copia este enlace: ' + url); });
+    }
+  }
+
   /* ---------- interfaz ---------- */
   var CSS =
     '.mp{position:relative;font-family:"Vazirmatn","Segoe UI",system-ui,-apple-system,sans-serif;color:#f6eefc;min-width:0}' +
@@ -145,7 +175,12 @@
     '.mp-lista button{width:100%;text-align:left;padding:7px 8px;border-radius:8px;font-size:13px;display:flex;gap:8px}' +
     '.mp-lista button:hover{background:rgba(232,184,74,.14)}' +
     '.mp-lista button[aria-current="true"]{background:rgba(232,184,74,.22);font-weight:700}' +
+    '.mp-comp{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:999px;' +
+    'border:1px solid rgba(232,184,74,.7) !important;color:#e8b84a !important;font-size:13.5px;font-weight:700}' +
+    '.mp-comp:hover{background:rgba(232,184,74,.14) !important}' +
+    '.mp-comp svg{width:18px;height:18px}' +
     '.mp-aviso{margin:8px 0 0;font-size:12px;color:#ffb4b4}' +
+    '.mp-aviso.ok{color:#bff0c9}' +
     '.mp-aviso:empty{display:none}' +
     '@media (prefers-reduced-motion:reduce){.mp-play.suena{animation:none}.mp-panel,.mp-chev{transition:none}}';
 
@@ -154,7 +189,8 @@
     pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
     prev: '<svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
     next: '<svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>',
-    chev: '<svg viewBox="0 0 24 24"><path d="M7.4 14.6 12 10l4.6 4.6 1.4-1.4-6-6-6 6z"/></svg>'
+    chev: '<svg viewBox="0 0 24 24"><path d="M7.4 14.6 12 10l4.6 4.6 1.4-1.4-6-6-6 6z"/></svg>',
+    share: '<svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7-4.1c.1-.3.1-.5.1-.8s0-.5-.1-.8l7-4.1c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.2-3.1-2.8-3.1z"/></svg>'
   };
 
   function el(tag, clase, txt) { var e = document.createElement(tag); if (clase) e.className = clase; if (txt != null) e.textContent = txt; return e; }
@@ -208,7 +244,9 @@
     if (varias) ctl.appendChild(next);
     ctl.appendChild(seekw);
     var aviso = el('p', 'mp-aviso'); aviso.setAttribute('role', 'status');
-    panel.appendChild(cab); panel.appendChild(sin); panel.appendChild(ctl); panel.appendChild(aviso);
+    var comp = el('button', 'mp-comp'); comp.type = 'button'; comp.innerHTML = ICON.share; comp.appendChild(document.createTextNode('Compartir canción'));
+    comp.addEventListener('click', compartir);
+    panel.appendChild(cab); panel.appendChild(sin); panel.appendChild(ctl); panel.appendChild(comp); panel.appendChild(aviso);
     var lista = null;
     if (varias) {
       lista = el('ul', 'mp-lista');
@@ -280,21 +318,42 @@
   }
 
   /* ---------- arranque ---------- */
+  var cargado = null;
   function iniciar() {
-    fetch(LISTA, { cache: 'no-cache' })
+    cargado = fetch(LISTA, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
         tracks = (j && j.canciones) || [];
         if (!tracks.length) return;               // sin canciones: no se muestra nada
         var st = leer(), i = st && st.a ? tracks.findIndex(function (t) { return t.archivo === st.a; }) : -1;
-        cur = i >= 0 ? i : 0;
+        // una página de canción (/cancion/<slug>/) declara cuál es la suya: esa queda lista en el reproductor
+        var propia = window.B612_CANCION ? tracks.findIndex(function (t) { return t.slug === window.B612_CANCION; }) : -1;
+        if (propia >= 0 && propia !== i) { i = -1; cur = propia; } else { cur = i >= 0 ? i : 0; }
         construir(); pintarPista(); mediaSession();
-        if (i >= 0 && st.t > 3) { ponerSrc(st.t); pintarTiempo(); }   // retoma en pausa donde quedó
+        if (i >= 0 && (st.t > 3 || st.playing)) {
+          // si sonaba al cambiar de página (hace pocos segundos), sigue sonando desde donde iba;
+          // si el navegador no deja arrancar solo, queda en pausa en ese punto y un toque basta
+          var fresco = !!(st.playing && st.ts && Date.now() - st.ts < FRESCO_MS);
+          var desde = st.t + (fresco ? (Date.now() - st.ts) / 1000 : 0);
+          ponerSrc(desde); pintarTiempo();
+          if (fresco) audio.play().catch(pintarEstado);
+        }
       })
       .catch(function () { /* sin lista no hay reproductor: la página sigue funcionando */ });
   }
 
-  window.B612Player = { toggle: alternar, next: siguiente, prev: anterior, open: function () { abrir(true); }, close: function () { abrir(false); } };
+  window.B612Player = {
+    toggle: alternar, next: siguiente, prev: anterior, share: compartir,
+    open: function () { abrir(true); }, close: function () { abrir(false); },
+    // reproduce la canción con ese slug (la usa el botón "Escuchar" de la página de cada canción)
+    playSlug: function (slug) {
+      return (cargado || Promise.resolve()).then(function () {
+        var i = tracks.findIndex(function (t) { return t.slug === slug; });
+        if (i < 0) return;
+        if (i === cur && tieneSrc) alternar(); else elegir(i, true);
+      });
+    }
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();

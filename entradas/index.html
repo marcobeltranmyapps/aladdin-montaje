@@ -133,6 +133,10 @@
     .galeria { grid-template-columns: 1fr 1.25fr; grid-template-rows: 1fr 1fr; }
     .foto.alta { grid-row: 1 / span 2; }
   }
+  .mp-flotante { position: fixed; left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 15; width: min(300px, calc(100vw - 28px)); transition: bottom .22s; }
+  /* con la barra de reserva visible, el reproductor sube para no quedar debajo */
+  body:has(.bar.show) .mp-flotante { bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  @media (max-width: 520px) { body:has(.bar.show) .mp-flotante { bottom: calc(150px + env(safe-area-inset-bottom, 0px)); } }
   .rec { margin: 0; padding-left: 18px; font-size: 14px; }
   .rec li { margin: 4px 0; }
 
@@ -206,6 +210,9 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- mini reproductor (el mismo del landing: la música sigue sonando al pasar de una página a otra) -->
+<div id="mp-slot" class="mp-flotante"></div>
 
 <div class="bar" id="bar">
   <div class="bar-in">
@@ -730,5 +737,6 @@
   });
 })();
 </script>
+<script src="../player.js" defer></script>
 </body>
 </html>
