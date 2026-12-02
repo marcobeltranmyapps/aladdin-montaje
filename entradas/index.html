@@ -661,13 +661,25 @@
   function mensajeWhatsapp() {
     const f = data.funciones.find(x => x.id === funcion);
     const orden = teatro.filas;
-    const ids = sel.slice().sort((a, b) => orden[butacaPorId[a].fila].orden - orden[butacaPorId[b].fila].orden || butacaPorId[a].numero - butacaPorId[b].numero);
-    const lineas = ids.map(id => {
-      const b = butacaPorId[id], z = zonaDe(b.fila), p = precioDe(b.fila);
-      return '- Fila ' + b.fila + ', Butaca ' + b.numero + (z ? ' (' + z.nombre + ')' : '') + ' — ' + (p != null ? soles(p) : 'precio por confirmar');
-    }).join('\n');
+    // zona -> fila -> butacas (cada zona se nombra una sola vez; dentro, por fila y número)
+    const zonas = [];
+    const grupo = z => { let g = zonas.find(x => x.z === z); if (!g) { g = { z, filas: {} }; zonas.push(g); } return g; };
+    for (const id of sel) { const b = butacaPorId[id], g = grupo(zonaDe(b.fila)); (g.filas[b.fila] = g.filas[b.fila] || []).push(b.numero); }
+    const idxZona = g => g.z ? data.zonas.indexOf(g.z) : 999;
+    zonas.sort((a, b) => idxZona(a) - idxZona(b));
+    const bloques = zonas.map(g => {
+      const fila0 = Object.keys(g.filas)[0], p = precioDe(fila0);
+      const cab = (g.z ? g.z.nombre : 'Asientos') + (p != null ? ' (' + soles(p) + ' c/u)' : ' (precio por confirmar)');
+      const filas = Object.keys(g.filas).sort((a, b) => orden[a].orden - orden[b].orden).map(fl => {
+        const nums = g.filas[fl].sort((a, b) => a - b);
+        return 'Fila ' + fl + ': ' + (nums.length === 1 ? 'butaca ' : 'butacas ') + nums.join(', ');
+      });
+      return cab + '\n' + filas.join('\n');
+    });
     const t = totalSel();
-    return 'Hola, quiero reservar los siguientes asientos para ' + data.meta.evento + ', función del ' + f.etiqueta + ':\n' + lineas +
+    return 'Hola, quiero reservar entradas para ' + data.meta.evento + '.\n' +
+      'Función: ' + f.etiqueta + '\n\n' +
+      bloques.join('\n\n') +
       '\n\nTotal: ' + sel.length + (sel.length === 1 ? ' asiento' : ' asientos') + ' — ' + (t != null ? soles(t) : 'por confirmar');
   }
 
