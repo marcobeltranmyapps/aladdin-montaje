@@ -120,7 +120,15 @@
   .legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -3px; margin-right: 6px; }
   .leg-zonas { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding-top: 8px; border-top: 1px solid var(--card-b); }
   .leg-zonas b { color: var(--ink); font-weight: 600; }
-  .upd { font-size: 12px; color: var(--ink-soft); margin: 0 2px 10px; }
+  .upd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 2px 8px; }
+  .upd-txt { font-size: 12px; color: var(--ink-soft); }
+  .refresh-badge { flex: none; font: 700 11.5px var(--font-body); font-variant-numeric: tabular-nums; min-width: 46px; text-align: center; cursor: pointer;
+                   padding: 4px 10px; border-radius: 999px; background: var(--card); color: var(--ink-soft); border: 1px solid var(--card-b); transition: color .3s, border-color .3s; }
+  .refresh-badge.tier-green { color: var(--libre); border-color: var(--libre); }
+  .refresh-badge.tier-orange { color: var(--reserva); border-color: var(--reserva); }
+  .refresh-badge.tier-red { color: var(--ocupado); border-color: var(--ocupado); }
+  .refresh-badge.paused { opacity: .55; }
+  .refresh-badge:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
   .galeria { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .foto { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--card-b); background: rgba(15,4,30,.35); }
@@ -251,9 +259,9 @@
   const estados = {};           // funcion -> { id: estado }
   let toastTimer = null;
 
-  function toast(msg) {
+  function toast(msg, ms) {
     const t = $('toast'); t.textContent = msg; t.classList.add('show');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2400);
   }
 
   // ---------- zonas y precios (todo sale del JSON) ----------
@@ -300,7 +308,7 @@
     const hash = location.hash.replace('#', '');
     funcion = (data.funciones.find(f => f.id === hash) || data.funciones[0]).id;
     construir();
-    setInterval(refrescar, 60000);
+    iniciarRefresco();
     setInterval(actualizarCuenta, 30000);
   }
 
@@ -371,9 +379,15 @@
     tools.appendChild(z);
     frag.appendChild(tools);
 
+    // última actualización de los datos + cuenta regresiva para traer los asientos más recientes
+    const fila = h('div', { class: 'upd-row' });
+    fila.appendChild(h('span', { class: 'upd-txt', id: 'upd' }));
+    const bd = h('button', { class: 'refresh-badge tier-green', id: 'refresh-badge', type: 'button', 'aria-label': 'Actualizar la disponibilidad ahora' }, '60 s');
+    bd.addEventListener('click', () => refrescar());
+    fila.appendChild(bd);
+    frag.appendChild(fila);
     frag.appendChild(h('div', { class: 'mapa-wrap', id: 'mapa-wrap' }));
     frag.appendChild(h('div', { class: 'legend', id: 'leyenda' }));
-    frag.appendChild(h('p', { class: 'upd', id: 'upd' }));
     app.replaceChildren(frag);
 
     zoom = 1;   // mapa completo visible; el zoom (+/−) solo desplaza en horizontal
@@ -716,25 +730,78 @@
   $('bar-cancel').addEventListener('click', () => { sel = []; pintarEstados(); marcarTabs(); actualizarBarra(); });
 
   // ---------- refresco sin recargar ----------
+  // Como en Frozen: una cuenta regresiva visible fuerza la actualización del mapa cada 60 s, así quien deja la pestaña
+  // abierta siempre ve los asientos al día. Medidas de seguridad (también como en Frozen):
+  //   · aviso cuando faltan 20 s ("se va a actualizar"), para que nadie se sorprenda;
+  //   · la cuenta SE DETIENE mientras haya asientos seleccionados (una reserva en curso no se toca) y sigue
+  //     desde donde quedó al cancelar la selección;
+  // A diferencia de Frozen, la actualización es EN SITIO (no recarga la página): se conserva el scroll.
+  const CICLO = 60, REINTENTO = 15, AVISO_SEG = 20;
+  let proximo = Date.now() + CICLO * 1000, ultimoFetch = Date.now(), refrescando = false, fallo = false;
+  let pausadoCon = null, avisado = false;      // pausadoCon: ms que faltaban al pausar (null = no está en pausa)
+
+  function textoUpd() {
+    const u = $('upd');
+    if (u && data) u.textContent = 'Última actualización: ' + fmtFecha(data.meta.ultimaActualizacion || Date.now(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+  function pintarBadge() {
+    const b = $('refresh-badge'); if (!b) return;
+    const seg = Math.max(0, Math.ceil((proximo - Date.now()) / 1000));
+    b.classList.remove('tier-green', 'tier-orange', 'tier-red');
+    b.classList.toggle('paused', pausadoCon != null);
+    if (refrescando) { b.textContent = 'Actualizando…'; b.classList.add('tier-orange'); return; }
+    if (fallo) { b.textContent = 'Sin conexión · ' + seg + ' s'; b.classList.add('tier-red'); return; }
+    b.textContent = (pausadoCon != null ? 'En pausa · ' : '') + seg + ' s';
+    b.title = pausadoCon != null ? 'La cuenta se detiene mientras tienes asientos seleccionados' : 'Actualizar la disponibilidad ahora';
+    b.classList.add(seg > 30 ? 'tier-green' : seg > 10 ? 'tier-orange' : 'tier-red');
+  }
   async function refrescar() {
-    if (document.hidden || !data || !data.meta.ventaAbierta) return;
+    if (refrescando || !data || !data.meta.ventaAbierta) return;
+    refrescando = true; pintarBadge();
     try {
       const nuevo = await getJson('asientos.json');
       data = nuevo; indexarEstados();
       const antes = sel.length;
       sel = sel.filter(id => !(estados[funcion] || {})[id]);
       if (sel.length < antes) toast('Algunos asientos que elegiste ya no están disponibles');
-      pintarEstados(); marcarTabs(); actualizarBarra(); actualizarCuenta();
+      pintarEstados(); marcarTabs(); actualizarBarra(); actualizarCuenta(); textoUpd();
+      fallo = false; ultimoFetch = Date.now(); proximo = ultimoFetch + CICLO * 1000; avisado = false; pausadoCon = null;
       if (!data.meta.ventaAbierta) construir();
-    } catch (e) { /* se reintenta en el próximo ciclo */ }
-    const u = $('upd');
-    if (u && data) u.textContent = 'Actualizado: ' + fmtFecha(data.meta.ultimaActualizacion || Date.now(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+    } catch (e) {
+      fallo = true; proximo = Date.now() + REINTENTO * 1000;   // se reintenta pronto
+    }
+    refrescando = false; pintarBadge();
+  }
+  function tickRefresco() {
+    if (!data || !data.meta.ventaAbierta || refrescando) return;
+    if (document.hidden) return;                    // pestaña en segundo plano: no gasta datos; al volver se actualiza
+    // por si el reloj del equipo se atrasa o se cambia a mano: la cuenta nunca puede pasar de 60 s
+    if (proximo - Date.now() > CICLO * 1000 + 1500) proximo = Date.now() + CICLO * 1000;
+    if (sel.length > 0) {                           // reserva en curso: la cuenta se detiene
+      if (pausadoCon == null) pausadoCon = Math.min(CICLO * 1000, Math.max(1000, proximo - Date.now()));
+      proximo = Date.now() + pausadoCon;            // congela lo que faltaba
+      pintarBadge(); return;
+    }
+    if (pausadoCon != null) { pausadoCon = null; }  // se canceló la selección: sigue desde donde quedó
+    const seg = Math.ceil((proximo - Date.now()) / 1000);
+    if (seg > AVISO_SEG) avisado = false;
+    if (seg <= AVISO_SEG && seg > 0 && !avisado && !fallo) {
+      avisado = true;
+      toast('La disponibilidad se va a actualizar en ' + AVISO_SEG + ' segundos para traer los asientos más recientes', 4000);
+    }
+    if (seg <= 0) refrescar(); else pintarBadge();
+  }
+  function iniciarRefresco() {
+    setInterval(tickRefresco, 1000);
+    // al volver a la pestaña (o recuperar internet) se actualiza de inmediato si los datos tienen más de 15 s,
+    // salvo que haya asientos seleccionados (esa reserva en curso no se toca)
+    const alVolver = () => { if (!document.hidden && sel.length === 0 && Date.now() - ultimoFetch > 15000) refrescar(); };
+    document.addEventListener('visibilitychange', alVolver);
+    window.addEventListener('focus', alVolver);
+    window.addEventListener('online', () => { if (sel.length === 0) refrescar(); });
   }
 
-  init().then(() => {
-    const u = $('upd');
-    if (u && data) u.textContent = 'Actualizado: ' + fmtFecha(data.meta.ultimaActualizacion || Date.now(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  });
+  init().then(() => { textoUpd(); ultimoFetch = Date.now(); proximo = ultimoFetch + CICLO * 1000; pintarBadge(); });
 })();
 </script>
 <script src="../player.js" defer></script>
