@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;700&display=swap">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-snap-type: y mandatory; background: #24103f; }
+  /* "proximity": se ajusta a cada pantalla al soltar, pero en pantallas bajas deja llegar al final de las páginas largas */
+  html { scroll-snap-type: y proximity; background: #24103f; }
   body { margin: 0; font-family: 'Vazirmatn', 'Segoe UI', system-ui, -apple-system, sans-serif; color: #f6eefc; }
   /* cada "página" ocupa toda la pantalla y el scroll se detiene en ella (como en Frozen) */
   section {
@@ -54,17 +55,33 @@
   .historia p:last-child { margin-bottom: 0; }
   .historia strong { color: #fff; }
 
-  /* página 3: detalles de la función */
-  .detalles { height: auto; min-height: 100vh; min-height: 100svh; padding-top: 36px; padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
-  .detalles-in { width: 100%; max-width: 30rem; }
-  .detalles h2 { font: 700 clamp(26px, 5.5vw, 36px)/1.1 'Amiri', Georgia, serif; color: #e8b84a; margin: 0 0 clamp(12px, 2.4vh, 20px); }
-  .det-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(10px, 2.2vh, 18px); }
-  .det-lista li { display: flex; gap: 14px; align-items: flex-start; }
-  .det-lista svg { flex: none; width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: #e8b84a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .det-lista h3 { margin: 0 0 2px; font-size: clamp(14.5px, 3.8vw, 16.5px); font-weight: 700; color: #fff; }
-  .det-lista p { margin: 0; font-size: clamp(13px, 3.4vw, 15px); line-height: 1.5; color: #e6daf3; }
+  /* página 3: detalles de la función. Ocupa exactamente la pantalla menos la zona del botón flotante:
+     los tamaños salen de la altura de la pantalla y un pequeño script (--k) los reduce lo justo si no caben. */
+  .detalles { height: 100vh; height: 100svh; padding-top: 28px; padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  .detalles-in { --k: 1; width: 100%; max-width: 34rem; }
+  .detalles h2 { font: 700 calc(var(--k) * clamp(24px, 4.4vh, 36px))/1.1 'Amiri', Georgia, serif; color: #e8b84a; margin: 0 0 calc(var(--k) * clamp(8px, 1.8vh, 18px)); }
+  .det-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--k) * clamp(7px, 1.8vh, 18px)); }
+  .det-lista li { display: flex; gap: calc(var(--k) * 13px); align-items: flex-start; }
+  .det-lista svg { flex: none; width: calc(var(--k) * 22px); height: calc(var(--k) * 22px); margin-top: 1px; fill: none; stroke: #e8b84a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .det-lista h3 { margin: 0 0 1px; font-size: calc(var(--k) * clamp(12.5px, 2.15vh, 16.5px)); font-weight: 700; color: #fff; }
+  .det-lista p { margin: 0; font-size: calc(var(--k) * clamp(11.5px, 1.9vh, 15px)); line-height: 1.4; color: #e6daf3; }
+  .det-intro { margin: 0 0 calc(var(--k) * clamp(10px, 2vh, 18px)); line-height: 1.45; }
+  .det-intro span { display: block; }
+  .det-intro .l1 { font-size: calc(var(--k) * clamp(13px, min(2.3vh, 4vw), 17px)); color: #fff; }
+  .det-intro .l1 strong { font-weight: 700; }
+  .det-intro .l2 { margin-top: 2px; font-size: calc(var(--k) * clamp(10.5px, min(1.8vh, 3vw), 13.5px)); color: #cdbfe3; white-space: nowrap; }
+  .det-intro .l2 a { color: #e8b84a; margin-left: 4px; }
   .det-lista a { color: #e8b84a; }
+  .det-lista a.ig { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; }
+  .det-lista a.ig svg { width: 17px; height: 17px; margin: 0; stroke-width: 1.9; }
   .det-lista a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 3px; }
+  /* firma de la productora: fija en la esquina superior derecha, en todas las pantallas
+     (arriba para que nunca la tape el botón "Comprar entradas") */
+  .productora { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); top: calc(16px + env(safe-area-inset-top, 0px)); z-index: 9;
+                width: clamp(48px, 12vw, 80px); display: flex; flex-direction: column; align-items: flex-end; gap: 3px; opacity: .85; pointer-events: none;
+                filter: drop-shadow(0 2px 6px rgba(15, 4, 30, .5)); }
+  .productora span { font: 400 7.5px/1 'Vazirmatn', 'Segoe UI', system-ui, sans-serif; letter-spacing: .02em; color: #f1e8fa; white-space: nowrap; }
+  .productora img { display: block; width: 100%; height: auto; }
   .comprar {
     position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     z-index: 10; white-space: nowrap; text-decoration: none;
@@ -103,6 +120,10 @@
 <section class="detalles" id="detalles" aria-labelledby="detalles-t">
   <div class="detalles-in">
     <h2 id="detalles-t">Detalles</h2>
+    <p class="det-intro">
+      <span class="l1"><strong>Muestra</strong> Taller de Teatro Musical</span>
+      <span class="l2">Producido por B612 Audiovisual <a class="ig" href="https://www.instagram.com/b612.audiovisual" target="_blank" rel="noopener" aria-label="Instagram de B612 Audiovisual">@b612.audiovisual</a></span>
+    </p>
     <ul class="det-lista">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -132,6 +153,31 @@
   </div>
 </section>
 
+<div class="productora">
+  <span>Producido por:</span>
+  <img src="assets/logo-b612.webp" alt="B612 Audiovisual" width="240" height="84">
+</div>
 <a class="comprar" href="entradas/">Comprar entradas</a>
+
+<script>
+// Los detalles deben caber en el alto disponible (pantalla menos la zona del botón flotante):
+// si no caben, se reduce el factor --k de tamaños hasta que quepan. Solo si ni así caben, la página crece y se desplaza.
+(function () {
+  var sec = document.getElementById('detalles'), inn = sec.querySelector('.detalles-in');
+  function ajustar() {
+    sec.style.height = ''; sec.style.minHeight = '';
+    var cs = getComputedStyle(sec);
+    var disp = sec.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    var k = 1; inn.style.setProperty('--k', k);
+    while (inn.getBoundingClientRect().height > disp && k > 0.62) { k = Math.round((k - 0.02) * 100) / 100; inn.style.setProperty('--k', k); }
+    if (inn.getBoundingClientRect().height > disp) { sec.style.height = 'auto'; sec.style.minHeight = '100svh'; }
+  }
+  var t; function pronto() { clearTimeout(t); t = setTimeout(ajustar, 80); }
+  window.addEventListener('resize', pronto);
+  window.addEventListener('orientationchange', pronto);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajustar);
+  ajustar();
+})();
+</script>
 </body>
 </html>
