@@ -1,0 +1,166 @@
+{
+ "evento": "Aladdin y la lámpara maravillosa",
+ "teatro": "Teatro Antonio Banderas — Centro Español",
+ "ultimaActualizacion": "2026-12-01T22:06:09-05:00",
+ "funciones": [
+  {
+   "id": "4pm",
+   "etiqueta": "Sábado 20 de febrero · 4:00 pm"
+  },
+  {
+   "id": "7pm",
+   "etiqueta": "Sábado 20 de febrero · 7:00 pm"
+  }
+ ],
+ "zonas": [
+  {
+   "nombre": "Palacio",
+   "filas": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+   ]
+  },
+  {
+   "nombre": "Agrabah",
+   "filas": [
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M"
+   ]
+  },
+  {
+   "nombre": "Dunas",
+   "filas": [
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R"
+   ]
+  }
+ ],
+ "roster": [
+  "Mateo Vizcarra"
+ ],
+ "ventas": {
+  "4pm": [
+   {
+    "fila": "A",
+    "numero": 4,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 5,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 6,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 7,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 8,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 9,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 10,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 11,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 12,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 13,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 14,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 15,
+    "estado": "ocupado",
+    "nombre": "Hugo Noguera",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "01/12/2026"
+   }
+  ],
+  "7pm": []
+ }
+}

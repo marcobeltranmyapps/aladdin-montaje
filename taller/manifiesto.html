@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Manifiesto — ALADDÍN</title>
+<meta name="description" content="Manifiesto de participantes e invitados del musical Aladdin — B612 Audiovisual">
+<meta name="theme-color" content="#3a1a62">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 6px; }
+  .chip { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; font-size: 13px; color: var(--ink-soft); }
+  .chip b { display: block; font-family: var(--font-display); font-size: 24px; color: var(--ink); line-height: 1.1; }
+  .chip.pag b { color: var(--teal); } .chip.res b { color: var(--brass); }
+  .bar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 10px 0; margin: 10px 0 0;
+         background: var(--bg); border-bottom: 1px solid var(--border); }
+  .bar input { flex: 1; min-width: 200px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 14.5px; }
+  .bar a { color: var(--brass); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); }
+  .bar a:hover { background: var(--surface-2); }
+  h2.fn { font-family: var(--font-display); font-size: 22px; margin: 26px 0 8px; color: var(--ink); }
+  .tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  table.m { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 440px; }
+  table.m th { text-align: left; padding: 9px 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); background: var(--surface-2); }
+  table.m td, table.m th.part { padding: 9px 12px; vertical-align: top; border-top: 1px solid var(--border); }
+  tbody.g tr:first-child td, tbody.g tr:first-child th.part { border-top: 2px solid var(--border-strong); }
+  table.m th.part { width: 27%; text-align: left; text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 400; color: var(--ink); background: transparent; border-right: 1px solid var(--border); }
+  .pn { font-weight: 700; } .pm { font-size: 12px; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
+  td.pag { color: var(--teal); font-weight: 600; } td.res { color: var(--brass); font-weight: 600; }
+  .f { opacity: .8; font-weight: 500; }
+  .z { font-size: 11px; font-weight: 500; color: var(--ink-soft); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0 5px; margin: 0 2px; }
+  .nada, .mini { color: var(--ink-faint); font-weight: 400; } .mini { font-size: 12px; }
+  .cond { color: var(--ink-soft); font-size: 13px; margin: 8px 2px 0; }
+  .vacio { display: none; color: var(--ink-soft); padding: 14px 2px; }
+  .totales { margin-top: 34px; }
+  table.m tr.tg td { font-weight: 700; border-top: 2px solid var(--border-strong); }
+  .aviso { margin-top: 28px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  .err { padding: 24px 4px; color: var(--ink-soft); }
+  @media (max-width: 640px) { table.m { font-size: 13px; } table.m td, table.m th.part { padding: 7px 8px; } table.m th.part { width: 30%; font-size: 13px; } }
+  @media print {
+    .bar, .crumb, .hero-bg, .aviso { display: none !important; }
+    body { background: #fff !important; color: #000 !important; }
+    .funcion + .funcion { break-before: page; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <a class="crumb" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    Inicio
+  </a>
+
+  <header class="masthead">
+    <div class="brand">B612 Audiovisual</div>
+    <h1>Manifiesto</h1>
+    <p class="sub">Participantes e invitados por función</p>
+    <p class="sub" id="meta"></p>
+  </header>
+
+  <div id="app"><div class="loading">Cargando manifiesto…</div></div>
+
+  <p class="aviso">Contiene nombres de compradores: úsalo solo para organizar al elenco. Se actualiza solo con cada venta registrada. Para guardarlo como PDF usa Imprimir (Ctrl+P).</p>
+  <footer class="site">Se lee en vivo de <code>data/manifiesto.json</code>, el mismo registro central que alimenta el mapa de asientos.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+
+  // --- utilidades ---
+  function norm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
+  function frecuente(vals) { var c = {}, best = vals[0], n = 0; vals.forEach(function (v) { c[v] = (c[v] || 0) + 1; if (c[v] > n) { n = c[v]; best = v; } }); return best; }
+  function rangos(nums) {                         // [4,5,6,7,9] -> "4–7, 9"
+    nums = nums.slice().sort(function (a, b) { return a - b; });
+    var out = [], i = 0;
+    while (i < nums.length) {
+      var j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+      if (j - i >= 2) out.push(nums[i] + '–' + nums[j]); else for (var k = i; k <= j; k++) out.push(String(nums[k]));
+      i = j + 1;
+    }
+    return out.join(', ');
+  }
+  function fmtFecha(iso) { var d = new Date(iso); return isNaN(d) ? '—' : d.toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'short', timeStyle: 'short' }); }
+
+  fetch('data/manifiesto.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(dibujar)
+    .catch(function () { app.replaceChildren(el('div', 'err', 'No se pudo cargar el manifiesto. Revisa tu conexión e inténtalo de nuevo.')); });
+
+  function dibujar(d) {
+    var zonaDe = function (fila) { var z = (d.zonas || []).find(function (z) { return z.filas.indexOf(fila) >= 0; }); return z ? z.nombre : ''; };
+    var roster = d.roster || [];
+    var rosterVis = {}; roster.forEach(function (n) { rosterVis[norm(n)] = n; });
+    document.getElementById('meta').textContent = (d.evento || '') + ' · Datos al ' + fmtFecha(d.ultimaActualizacion);
+
+    function filasNode(seats) {
+      var box = document.createDocumentFragment(), porFila = {}, orden = [];
+      seats.forEach(function (s) { if (!porFila[s.fila]) { porFila[s.fila] = []; orden.push(s.fila); } porFila[s.fila].push(s.numero); });
+      orden.forEach(function (fila) {
+        var line = el('div'); line.appendChild(el('span', 'f', 'Fila ' + fila));
+        var z = zonaDe(fila); if (z) { line.appendChild(document.createTextNode(' ')); line.appendChild(el('span', 'z', z)); }
+        line.appendChild(el('span', 'f', ':')); line.appendChild(document.createTextNode(' ' + rangos(porFila[fila])));
+        box.appendChild(line);
+      });
+      return box;
+    }
+
+    var secciones = [], tot = { total: 0, pagadas: 0, reservadas: 0, conadis: 0 }, porPart = {};
+    var frag = document.createDocumentFragment();
+
+    d.funciones.forEach(function (f) {
+      var seats = (d.ventas[f.id] || []);
+      var reales = seats.filter(function (s) { return s.estado === 'reserva' || s.estado === 'ocupado'; });
+      var cond = seats.filter(function (s) { return s.estado === 'conadis' || s.estado === 'bloqueado'; });
+      var pagadas = reales.filter(function (s) { return s.estado === 'ocupado'; }).length;
+      var reservadas = reales.length - pagadas;
+
+      var grupos = {};
+      reales.forEach(function (s) { var k = norm(s.participante); (grupos[k] = grupos[k] || []).push(s); });
+      var claves = Object.keys(grupos).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+
+      var sec = el('section', 'funcion'); sec.id = 'f-' + f.id;
+      sec.appendChild(el('h2', 'fn', 'Función: ' + f.etiqueta));
+      if (!claves.length) sec.appendChild(el('p', 'nada', 'Todavía no hay entradas registradas en esta función.'));
+      else {
+        var wrap = el('div', 'tw'), tabla = el('table', 'm');
+        var thead = el('thead'), hr = el('tr');
+        ['Participante', 'Invitado (comprador)', 'Pagadas', 'Reservadas'].forEach(function (h) { hr.appendChild(el('th', null, h)); });
+        thead.appendChild(hr); tabla.appendChild(thead);
+        claves.forEach(function (k) {
+          var ss = grupos[k], nombre = rosterVis[k] || frecuente(ss.map(function (s) { return s.participante; }));
+          var pp = ss.filter(function (s) { return s.estado === 'ocupado'; }).length, rr = ss.length - pp;
+          (porPart[k] = porPart[k] || {})[f.id] = [pp, rr];
+          var comp = {}; ss.forEach(function (s) { var bk = norm(s.nombre); (comp[bk] = comp[bk] || []).push(s); });
+          var bclaves = Object.keys(comp).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+          var tb = el('tbody', 'g'); tb.setAttribute('data-q', norm(nombre + ' ' + ss.map(function (s) { return s.nombre; }).join(' ')));
+          bclaves.forEach(function (bk, i) {
+            var bs = comp[bk], tr = el('tr');
+            if (i === 0) {
+              var th = el('th', 'part'); th.rowSpan = bclaves.length; th.scope = 'rowgroup';
+              th.appendChild(el('div', 'pn', nombre));
+              var pm = el('div', 'pm'); pm.appendChild(document.createTextNode(plural(ss.length, 'entrada', 'entradas'))); pm.appendChild(document.createElement('br')); pm.appendChild(document.createTextNode(pp + ' pagadas · ' + rr + ' reservadas'));
+              th.appendChild(pm); tr.appendChild(th);
+            }
+            tr.appendChild(el('td', null, frecuente(bs.map(function (s) { return s.nombre; }))));
+            [['pag', 'ocupado'], ['res', 'reserva']].forEach(function (c) {
+              var td = el('td', c[0]), sub = bs.filter(function (s) { return s.estado === c[1]; });
+              if (sub.length) td.appendChild(filasNode(sub)); else td.appendChild(el('span', 'nada', '—'));
+              tr.appendChild(td);
+            });
+            tb.appendChild(tr);
+          });
+          tabla.appendChild(tb);
+        });
+        wrap.appendChild(tabla); sec.appendChild(wrap);
+        sec.appendChild(el('p', 'vacio', 'Sin coincidencias en esta función.'));
+      }
+      if (cond.length) {
+        var p = el('p', 'cond'); p.appendChild(el('b', null, 'Conadis / bloqueados (sin nombre registrado): '));
+        p.appendChild(document.createTextNode(cond.map(function (s) { return 'Fila ' + s.fila + ': ' + s.numero; }).join('; ')));
+        sec.appendChild(p);
+      }
+      frag.appendChild(sec);
+      secciones.push({ id: f.id, label: f.etiqueta, total: reales.length, pagadas: pagadas, reservadas: reservadas, conadis: cond.length, participantes: claves.length });
+      tot.total += reales.length; tot.pagadas += pagadas; tot.reservadas += reservadas; tot.conadis += cond.length;
+    });
+
+    // --- cabecera: totales, buscador y enlaces ---
+    var head = document.createDocumentFragment();
+    var chips = el('div', 'chips');
+    [['', tot.total, 'entradas'], ['pag', tot.pagadas, 'pagadas'], ['res', tot.reservadas, 'reservadas'], ['', tot.conadis, 'Conadis / bloqueados']].forEach(function (c) {
+      var ch = el('div', 'chip ' + c[0]); ch.appendChild(el('b', null, String(c[1]))); ch.appendChild(document.createTextNode(c[2])); chips.appendChild(ch);
+    });
+    head.appendChild(chips);
+    var bar = el('div', 'bar'), q = el('input'); q.type = 'search'; q.placeholder = 'Buscar participante o invitado…'; q.autocomplete = 'off'; q.setAttribute('aria-label', 'Buscar participante o invitado');
+    bar.appendChild(q);
+    secciones.forEach(function (s) { var a = el('a', null, s.id); a.href = '#f-' + s.id; bar.appendChild(a); });
+    head.appendChild(bar);
+
+    // --- totales y roster ---
+    var totales = el('div', 'totales');
+    totales.appendChild(el('h2', 'fn', 'Resumen de totales'));
+    var w1 = el('div', 'tw'), t1 = el('table', 'm'), h1 = el('thead'), hr1 = el('tr');
+    ['Función', 'Entradas', 'Pagadas', 'Reservadas', 'Conadis', 'Participantes'].forEach(function (h) { hr1.appendChild(el('th', null, h)); });
+    h1.appendChild(hr1); t1.appendChild(h1);
+    var b1 = el('tbody');
+    secciones.forEach(function (s) {
+      var tr = el('tr'); [s.label, s.total, s.pagadas, s.reservadas, s.conadis, s.participantes].forEach(function (v, i) { tr.appendChild(el('td', i === 2 ? 'pag' : i === 3 ? 'res' : null, String(v))); }); b1.appendChild(tr);
+    });
+    var tg = el('tr', 'tg'); ['TOTAL GENERAL', tot.total, tot.pagadas, tot.reservadas, tot.conadis, ''].forEach(function (v, i) { tg.appendChild(el('td', i === 2 ? 'pag' : i === 3 ? 'res' : null, String(v))); }); b1.appendChild(tg);
+    t1.appendChild(b1); w1.appendChild(t1); totales.appendChild(w1);
+
+    var nombres = {}; roster.forEach(function (n) { nombres[norm(n)] = n; }); Object.keys(porPart).forEach(function (k) { if (!nombres[k]) nombres[k] = k; });
+    var ks = Object.keys(nombres).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    if (ks.length) {
+      totales.appendChild(el('h2', 'fn', 'Participantes del roster'));
+      totales.appendChild(el('p', 'mini', plural(ks.length, 'participante', 'participantes') + ' · p = pagadas, r = reservadas'));
+      var w2 = el('div', 'tw'), t2 = el('table', 'm'), h2 = el('thead'), hr2 = el('tr');
+      hr2.appendChild(el('th', null, 'Participante')); d.funciones.forEach(function (f) { hr2.appendChild(el('th', null, f.id)); }); hr2.appendChild(el('th', null, 'Total'));
+      h2.appendChild(hr2); t2.appendChild(h2);
+      var b2 = el('tbody');
+      ks.forEach(function (k) {
+        var tr = el('tr'), c0 = el('td', null, nombres[k]);
+        if (!rosterVis[k]) c0.appendChild(el('span', 'mini', ' (no está en el roster)'));
+        tr.appendChild(c0);
+        var suma = 0;
+        d.funciones.forEach(function (f) {
+          var v = (porPart[k] || {})[f.id] || [0, 0], n = v[0] + v[1]; suma += n;
+          var td = el('td', null, n ? String(n) : '—'); if (n) td.appendChild(el('span', 'mini', ' (' + v[0] + 'p · ' + v[1] + 'r)')); tr.appendChild(td);
+        });
+        tr.appendChild(el('td', null, suma ? String(suma) : '—')); b2.appendChild(tr);
+      });
+      t2.appendChild(b2); w2.appendChild(t2); totales.appendChild(w2);
+    }
+
+    app.replaceChildren(head, frag, totales);
+
+    // --- buscador ---
+    var grupos = [].slice.call(app.querySelectorAll('tbody.g'));
+    q.addEventListener('input', function () {
+      var s = norm(q.value);
+      grupos.forEach(function (g) { g.style.display = (!s || g.getAttribute('data-q').indexOf(s) > -1) ? '' : 'none'; });
+      totales.style.display = s ? 'none' : '';
+      [].forEach.call(app.querySelectorAll('section.funcion'), function (sec) {
+        var tw = sec.querySelector('.tw'); if (!tw) return;
+        var hay = [].slice.call(sec.querySelectorAll('tbody.g')).some(function (g) { return g.style.display !== 'none'; });
+        sec.querySelector('.vacio').style.display = hay ? 'none' : 'block';
+        tw.style.display = hay ? '' : 'none';
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
