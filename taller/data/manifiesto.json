@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-01T22:06:09-05:00",
+ "ultimaActualizacion": "2026-12-02T06:49:27-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -48,7 +48,8 @@
   }
  ],
  "roster": [
-  "Mateo Vizcarra"
+  "Mateo Vizcarra",
+  "Valentina Rojas"
  ],
  "ventas": {
   "4pm": [
@@ -159,8 +160,54 @@
     "participante": "Mateo Vizcarra",
     "fechaReserva": "",
     "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "C",
+    "numero": 14,
+    "estado": "ocupado",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "C",
+    "numero": 15,
+    "estado": "ocupado",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "C",
+    "numero": 16,
+    "estado": "ocupado",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
    }
   ],
-  "7pm": []
+  "7pm": [
+   {
+    "fila": "C",
+    "numero": 15,
+    "estado": "ocupado",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "C",
+    "numero": 16,
+    "estado": "ocupado",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "",
+    "fechaPago": "02/12/2026"
+   }
+  ]
  }
 }
