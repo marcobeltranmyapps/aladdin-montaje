@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-03T11:21:29-05:00"
+  "ultimaActualizacion": "2026-12-03T11:33:34-05:00"
  },
  "funciones": [
   {
@@ -232,27 +232,27 @@
    },
    {
     "id": "6O",
-    "estado": "reserva"
+    "estado": "ocupado"
    },
    {
     "id": "7O",
-    "estado": "reserva"
+    "estado": "ocupado"
    },
    {
     "id": "8O",
-    "estado": "reserva"
+    "estado": "ocupado"
    },
    {
     "id": "9O",
-    "estado": "reserva"
+    "estado": "ocupado"
    },
    {
     "id": "10O",
-    "estado": "reserva"
+    "estado": "ocupado"
    },
    {
     "id": "11O",
-    "estado": "reserva"
+    "estado": "ocupado"
    }
   ],
   "7pm": [
