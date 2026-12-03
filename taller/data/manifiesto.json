@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-03T11:33:34-05:00",
+ "ultimaActualizacion": "2026-12-03T18:08:55-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -162,6 +162,42 @@
     "participante": "Mateo Vizcarra",
     "fechaReserva": "",
     "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 4,
+    "estado": "ocupado",
+    "nombre": "Rissell Parra Céspedes",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 5,
+    "estado": "ocupado",
+    "nombre": "Rissell Parra Céspedes",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 6,
+    "estado": "ocupado",
+    "nombre": "Rissell Parra Céspedes",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 7,
+    "estado": "ocupado",
+    "nombre": "Rissell Parra Céspedes",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
    },
    {
     "fila": "B",
