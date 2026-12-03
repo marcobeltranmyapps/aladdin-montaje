@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-02T21:42:30-05:00",
+ "ultimaActualizacion": "2026-12-02T21:49:31-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -201,6 +201,24 @@
    },
    {
     "fila": "C",
+    "numero": 5,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "C",
+    "numero": 6,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "C",
     "numero": 7,
     "estado": "reserva",
     "nombre": "Lizett Millan",
@@ -324,6 +342,60 @@
     "participante": "Valentina Rojas",
     "fechaReserva": "02/12/2026",
     "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "N",
+    "numero": 7,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "N",
+    "numero": 8,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "N",
+    "numero": 9,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "N",
+    "numero": 10,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "N",
+    "numero": 11,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
+   },
+   {
+    "fila": "N",
+    "numero": 12,
+    "estado": "reserva",
+    "nombre": "Fiorela Rusca",
+    "participante": "Valentina Rojas",
+    "fechaReserva": "02/12/2026",
+    "fechaPago": ""
    }
   ],
   "7pm": [
