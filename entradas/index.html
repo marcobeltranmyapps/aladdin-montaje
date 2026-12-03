@@ -152,6 +152,12 @@
            border: 1px solid var(--gold); padding: 9px 16px; border-radius: 12px; font-size: 13.5px; opacity: 0; pointer-events: none;
            transition: all .2s; z-index: 30; max-width: 90vw; text-align: center; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .tip { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .1s; white-space: nowrap;
+         background: #1d0c33; color: var(--ink); border: 1px solid var(--gold); padding: 6px 11px; border-radius: 10px; font-size: 13px; line-height: 1.3;
+         box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+  .tip.show { opacity: 1; }
+  .tip b { display: block; font-size: 14px; }
+  .tip small { opacity: .75; font-size: 11.5px; }
   .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; transform: translateY(110%); transition: transform .22s;
          padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(29,12,51,.94);
          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--gold); }
@@ -257,6 +263,7 @@
   let teatro = null, data = null;
   let funcion = null, sel = [], zoom = 1;
   const estados = {};           // funcion -> { id: estado }
+  const participantes = {};     // funcion -> { id: primer nombre del participante } (solo asientos reservados/vendidos)
   let toastTimer = null;
 
   function toast(msg, ms) {
@@ -289,8 +296,9 @@
   }
   function indexarEstados() {
     for (const f of data.funciones) {
-      const m = {}; for (const a of (data.asientos[f.id] || [])) m[a.id] = a.estado;
-      estados[f.id] = m;
+      const m = {}, p = {};
+      for (const a of (data.asientos[f.id] || [])) { m[a.id] = a.estado; if (a.participante) p[a.id] = a.participante; }
+      estados[f.id] = m; participantes[f.id] = p;
     }
   }
   async function init() {
@@ -588,6 +596,34 @@
     $('mapa-wrap').replaceChildren(svg);
   }
 
+  // Tooltip al pasar el mouse por un asiento reservado/vendido: primer nombre del participante.
+  let tipEl = null;
+  function tip() {
+    if (!tipEl) { tipEl = h('div', { class: 'tip', role: 'tooltip' }); document.body.appendChild(tipEl); }
+    return tipEl;
+  }
+  function mostrarTip(g, ev) {
+    const part = g && g.getAttribute('data-part');
+    if (!part) { ocultarTip(); return; }
+    const t = tip(), est = (estados[funcion] || {})[g.getAttribute('data-id')];
+    if (t.getAttribute('data-id') !== g.getAttribute('data-id')) {
+      t.setAttribute('data-id', g.getAttribute('data-id'));
+      t.textContent = '';
+      t.appendChild(h('b', null, part));
+      t.appendChild(h('small', null, 'Participante · ' + etiquetaEstado(est)));
+    }
+    const w = t.offsetWidth, hh = t.offsetHeight;
+    let x = Math.min(ev.clientX + 14, window.innerWidth - w - 8), y = ev.clientY - hh - 12;
+    if (y < 8) y = ev.clientY + 20;
+    t.style.transform = 'translate(' + Math.max(8, x) + 'px,' + y + 'px)';
+    t.classList.add('show');
+  }
+  function ocultarTip() { if (tipEl) { tipEl.classList.remove('show'); tipEl.removeAttribute('data-id'); } }
+  document.addEventListener('mouseover', ev => mostrarTip(ev.target.closest && ev.target.closest('.seat[data-part]'), ev));
+  document.addEventListener('mousemove', ev => { const g = ev.target.closest && ev.target.closest('.seat[data-part]'); if (g) mostrarTip(g, ev); });
+  document.addEventListener('mouseout', ev => { if (ev.target.closest && ev.target.closest('.seat')) ocultarTip(); });
+  window.addEventListener('scroll', ocultarTip, true);
+
   function etiquetaEstado(est) { return est === 'reserva' ? 'reservado' : est === 'ocupado' ? 'vendido' : est ? 'no disponible' : 'libre'; }
 
   function pintarEstados() {
@@ -596,8 +632,10 @@
       const id = g.getAttribute('data-id'), b = butacaPorId[id], est = m[id];
       const sel_ = sel.indexOf(id) >= 0;
       g.setAttribute('class', 'seat' + (est ? ' ' + est : '') + (sel_ ? ' sel' : ''));
+      const part = est ? (participantes[funcion] || {})[id] : null;
+      if (part) g.setAttribute('data-part', part); else g.removeAttribute('data-part');
       const p = precioDe(b.fila), z = zonaDe(b.fila);
-      let label = 'Fila ' + b.fila + ', butaca ' + b.numero + (z ? ', ' + z.nombre : '') + ': ' + (sel_ ? 'seleccionado' : etiquetaEstado(est));
+      let label = 'Fila ' + b.fila + ', butaca ' + b.numero + (z ? ', ' + z.nombre : '') + ': ' + (sel_ ? 'seleccionado' : etiquetaEstado(est)) + (part ? ', participante ' + part : '');
       if (!est && p != null) label += ', ' + soles(p);
       g.setAttribute('aria-label', label);
       g.setAttribute('aria-pressed', sel_ ? 'true' : 'false');
@@ -636,7 +674,11 @@
 
   function clickAsiento(id) {
     const est = (estados[funcion] || {})[id];
-    if (est) { toast('Ese asiento no está disponible'); return; }
+    if (est) {
+      const part = (participantes[funcion] || {})[id];   // en celular no hay "hover": el nombre sale al tocar
+      toast('Ese asiento no está disponible' + (part ? ' · Participante: ' + part : ''));
+      return;
+    }
     const i = sel.indexOf(id);
     if (i >= 0) sel.splice(i, 1);
     else {

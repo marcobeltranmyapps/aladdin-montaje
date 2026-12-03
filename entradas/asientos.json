@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-03T18:11:04-05:00"
+  "ultimaActualizacion": "2026-12-03T18:19:26-05:00"
  },
  "funciones": [
   {
@@ -72,245 +72,305 @@
   "4pm": [
    {
     "id": "4A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "5A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "6A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "7A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "8A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "9A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "10A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "11A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "12A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "13A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "14A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "15A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "4B",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "5B",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "6B",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "7B",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "9B",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "10B",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "5C",
-    "estado": "reserva"
+    "estado": "reserva",
+    "participante": "Valentina"
    },
    {
     "id": "6C",
-    "estado": "reserva"
+    "estado": "reserva",
+    "participante": "Valentina"
    },
    {
     "id": "10C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "11C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "12C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "13C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "14C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "15C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "16C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "17H",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "18H",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "19H",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "20H",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "5M",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "6M",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "7M",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "8M",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "7N",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "8N",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "9N",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "10N",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "11N",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "12N",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "6O",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "7O",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "8O",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "9O",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "10O",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "11O",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    }
   ],
   "7pm": [
    {
     "id": "4A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "5A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "6A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "7A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "8A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "9A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "10A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "11A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "12A",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "13C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "14C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "15C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    },
    {
     "id": "16C",
-    "estado": "ocupado"
+    "estado": "ocupado",
+    "participante": "Valentina"
    }
   ]
  }
