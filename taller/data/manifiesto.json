@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-03T09:25:49-05:00",
+ "ultimaActualizacion": "2026-12-03T10:06:34-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -165,15 +165,6 @@
    },
    {
     "fila": "B",
-    "numero": 8,
-    "estado": "reserva",
-    "nombre": "Karina Lovato",
-    "participante": "Rafaella Lovato",
-    "fechaReserva": "02/12/2026",
-    "fechaPago": ""
-   },
-   {
-    "fila": "B",
     "numero": 9,
     "estado": "ocupado",
     "nombre": "Karina Lovato",
@@ -189,15 +180,6 @@
     "participante": "Rafaella Lovato",
     "fechaReserva": "02/12/2026",
     "fechaPago": "02/12/2026"
-   },
-   {
-    "fila": "B",
-    "numero": 11,
-    "estado": "reserva",
-    "nombre": "Karina Lovato",
-    "participante": "Rafaella Lovato",
-    "fechaReserva": "02/12/2026",
-    "fechaPago": ""
    },
    {
     "fila": "C",
