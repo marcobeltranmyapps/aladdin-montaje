@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-03T11:19:47-05:00",
+ "ultimaActualizacion": "2026-12-03T11:21:29-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -328,38 +328,38 @@
    {
     "fila": "M",
     "numero": 5,
-    "estado": "reserva",
+    "estado": "ocupado",
     "nombre": "Juan Villarreal",
     "participante": "Rafaella Lovato",
     "fechaReserva": "03/12/2026",
-    "fechaPago": ""
+    "fechaPago": "03/12/2026"
    },
    {
     "fila": "M",
     "numero": 6,
-    "estado": "reserva",
+    "estado": "ocupado",
     "nombre": "Juan Villarreal",
     "participante": "Rafaella Lovato",
     "fechaReserva": "03/12/2026",
-    "fechaPago": ""
+    "fechaPago": "03/12/2026"
    },
    {
     "fila": "M",
     "numero": 7,
-    "estado": "reserva",
+    "estado": "ocupado",
     "nombre": "Juan Villarreal",
     "participante": "Rafaella Lovato",
     "fechaReserva": "03/12/2026",
-    "fechaPago": ""
+    "fechaPago": "03/12/2026"
    },
    {
     "fila": "M",
     "numero": 8,
-    "estado": "reserva",
+    "estado": "ocupado",
     "nombre": "Juan Villarreal",
     "participante": "Rafaella Lovato",
     "fechaReserva": "03/12/2026",
-    "fechaPago": ""
+    "fechaPago": "03/12/2026"
    },
    {
     "fila": "N",
