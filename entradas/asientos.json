@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-03T22:42:49-05:00"
+  "ultimaActualizacion": "2026-12-03T22:44:34-05:00"
  },
  "funciones": [
   {
@@ -177,12 +177,12 @@
    },
    {
     "id": "5C",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
     "id": "6C",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
