@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-03T18:19:26-05:00",
+ "ultimaActualizacion": "2026-12-03T19:01:37-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -216,6 +216,33 @@
     "participante": "Rafaella Lovato",
     "fechaReserva": "02/12/2026",
     "fechaPago": "02/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 11,
+    "estado": "ocupado",
+    "nombre": "Alicia Vega",
+    "participante": "Vania Valdiviezo",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 12,
+    "estado": "ocupado",
+    "nombre": "Alicia Vega",
+    "participante": "Vania Valdiviezo",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 13,
+    "estado": "ocupado",
+    "nombre": "Alicia Vega",
+    "participante": "Vania Valdiviezo",
+    "fechaReserva": "",
+    "fechaPago": "03/12/2026"
    },
    {
     "fila": "C",
