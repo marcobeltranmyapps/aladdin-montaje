@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Muros del Palacio — Aladdin y la lámpara maravillosa</title>
+<meta name="description" content="Escucha “Los Muros del Palacio”, con Rafaella Lovato (Jasmine), Camila Beltrán (Isir), Cayetana Guzmán (Manal), Valentina Rojas (Rajah) y Akemi Salas (Layla), del musical Aladdin y la lámpara maravillosa. Sábado 20 de febrero de 2027 · Teatro Antonio Banderas.">
+<meta name="theme-color" content="#3a1a62">
+<link rel="canonical" href="https://aladdin.b612.org.pe/cancion/los-muros-del-palacio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aladdin.b612.org.pe/cancion/los-muros-del-palacio/">
+<meta property="og:title" content="Los Muros del Palacio — Aladdin y la lámpara maravillosa">
+<meta property="og:description" content="Escucha “Los Muros del Palacio”, con Rafaella Lovato (Jasmine), Camila Beltrán (Isir), Cayetana Guzmán (Manal), Valentina Rojas (Rajah) y Akemi Salas (Layla), del musical Aladdin y la lámpara maravillosa. Sábado 20 de febrero de 2027 · Teatro Antonio Banderas.">
+<meta property="og:image" content="https://aladdin.b612.org.pe/audio/02-los-muros-del-palacio.webp">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Los Muros del Palacio — Aladdin y la lámpara maravillosa">
+<meta name="twitter:description" content="Escucha “Los Muros del Palacio”, con Rafaella Lovato (Jasmine), Camila Beltrán (Isir), Cayetana Guzmán (Manal), Valentina Rojas (Rajah) y Akemi Salas (Layla), del musical Aladdin y la lámpara maravillosa. Sábado 20 de febrero de 2027 · Teatro Antonio Banderas.">
+<meta name="twitter:image" content="https://aladdin.b612.org.pe/audio/02-los-muros-del-palacio.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #24103f; }
+  body { margin: 0; min-height: 100vh; color: #f6eefc; font-family: 'Vazirmatn', 'Segoe UI', system-ui, -apple-system, sans-serif;
+         background: #2a0f4a radial-gradient(ellipse at 50% 30%, #6e34a0 0%, #4a2278 45%, #24103f 100%) fixed; padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+  main { max-width: 34rem; margin: 0 auto; padding: 18px 20px 24px; text-align: center; }
+  .back { display: block; text-align: left; color: #e8b84a; text-decoration: none; font-size: 14px; font-weight: 700; padding: 4px 0 14px; }
+  .back:hover { text-decoration: underline; }
+  .portada { display: block; width: min(76vw, 320px); height: auto; aspect-ratio: 1; margin: 0 auto 18px; border-radius: 18px; object-fit: cover;
+             border: 2px solid rgba(232, 184, 74, .75); box-shadow: 0 14px 40px rgba(10, 2, 22, .6), 0 0 28px rgba(232, 184, 74, .18); }
+  .kicker { margin: 0 0 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #cdbfe3; }
+  h1 { margin: 0 0 8px; font: 700 clamp(30px, 8vw, 42px)/1.1 'Amiri', Georgia, serif; color: #e8b84a; }
+  .int { margin: 0 0 18px; font-size: 15px; color: #f1e8fa; }
+  .int b { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #cdbfe3; }
+  .acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .btn { font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; border-radius: 999px; padding: 13px 24px; border: 1.5px solid #e8b84a; color: #e8b84a; background: transparent; }
+  .btn:hover { background: rgba(232, 184, 74, .14); }
+  .btn.oro { background: #e8b84a; color: #2a1048; }
+  .btn.oro:hover { background: #f2c85e; }
+  .btn:focus-visible, .back:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .sin { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: #e6daf3; text-align: left; }
+  .sin b { display: block; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #cdbfe3; margin-bottom: 3px; }
+  .fecha { margin: 0; font-size: 13px; color: #cdbfe3; }
+  /* pie fijo: mini reproductor a la izquierda y "Comprar entradas" a la derecha (igual que el landing) */
+  .pie { position: fixed; left: 0; right: 0; z-index: 10; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px;
+         padding: 0 calc(14px + env(safe-area-inset-right, 0px)) 0 calc(14px + env(safe-area-inset-left, 0px)); pointer-events: none; }
+  .pie > * { pointer-events: auto; }
+  #mp-slot { flex: 1 1 0; min-width: 0; max-width: 330px; }
+  .comprar { flex: none; white-space: nowrap; text-decoration: none; align-self: flex-end; font: 700 15px/1 'Segoe UI', system-ui, -apple-system, sans-serif; color: #2a1048; background: #e8b84a;
+             padding: 19px 20px; border-radius: 999px; box-shadow: 0 8px 24px rgba(15, 4, 30, .5), inset 0 1px 0 rgba(255, 255, 255, .45); transition: transform .15s, background .15s; }
+  .comprar:hover { background: #f2c85e; transform: translateY(-2px); }
+  .comprar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (min-width: 480px) { .comprar { font-size: 17px; padding: 18px 30px; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">&larr; Aladdin y la lámpara maravillosa</a>
+  <img class="portada" src="/audio/02-los-muros-del-palacio.webp" alt="Portada de Los Muros del Palacio" width="640" height="640">
+  <p class="kicker">Música de la obra</p>
+  <h1>Los Muros del Palacio</h1>
+  <p class="int"><b>Intérpretes</b>Rafaella Lovato (Jasmine), Camila Beltrán (Isir), Cayetana Guzmán (Manal), Valentina Rojas (Rajah) y Akemi Salas (Layla)</p>
+  <div class="acciones">
+    <button class="btn oro" id="escuchar" type="button">&#9654; Escuchar</button>
+    <button class="btn" id="compartir" type="button">Compartir</button>
+  </div>
+  <p class="sin"><b>Sinopsis</b>El Sultán le ha dado un ultimátum: si Jasmine no elige pretendiente, él lo elegirá por ella. Sus asistentes Rajah, Manal, Isir y Layla opinan, dudan y la empujan a decidir. Jasmine se pregunta si debe aceptar su deber de princesa o atreverse a salir volando, porque los muros del palacio se han vuelto una jaula. Esta vez decide cruzarlos: ya no habrá más jaulas para ella.</p>
+  <p class="fecha">Aladdin y la lámpara maravillosa &middot; Sábado 20 de febrero de 2027 &middot; Teatro Antonio Banderas</p>
+</main>
+
+<div class="pie">
+  <div id="mp-slot"></div>
+  <a class="comprar" href="/entradas/">Comprar entradas</a>
+</div>
+<script>window.B612_CANCION = "los-muros-del-palacio";</script>
+<script src="/player.js" defer></script>
+<script>
+  document.getElementById('escuchar').addEventListener('click', function () { if (window.B612Player) window.B612Player.playSlug("los-muros-del-palacio"); });
+  document.getElementById('compartir').addEventListener('click', function () { if (window.B612Player) window.B612Player.share(); });
+</script>
+</body>
+</html>

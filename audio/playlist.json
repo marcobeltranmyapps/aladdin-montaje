@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02T00:50:19+00:00",
+ "actualizado": "2026-12-07T00:44:09+00:00",
  "canciones": [
   {
    "n": 1,
@@ -12,6 +12,18 @@
    "sinopsis": "Jasmine y Aladdin viven vidas opuestas: ella, encerrada tras los muros del palacio; él, esquivando guardias por las calles de Agrabah. Pero hoy descubren que, cada uno a su manera, se sienten atrapados. Entre confidencias imaginan huir juntos —seguir las estrellas, cruzar el mar y dejar todo atrás— rumbo a la libertad y a un lugar al que puedan llamar hogar.",
    "duracion": 202,
    "bytes": 4033133
+  },
+  {
+   "n": 2,
+   "slug": "los-muros-del-palacio",
+   "titulo": "Los Muros del Palacio",
+   "interpretes": "Rafaella Lovato (Jasmine), Camila Beltrán (Isir), Cayetana Guzmán (Manal), Valentina Rojas (Rajah) y Akemi Salas (Layla)",
+   "pagina": "/cancion/los-muros-del-palacio/",
+   "archivo": "02-los-muros-del-palacio.mp3",
+   "portada": "02-los-muros-del-palacio.webp",
+   "sinopsis": "El Sultán le ha dado un ultimátum: si Jasmine no elige pretendiente, él lo elegirá por ella. Sus asistentes Rajah, Manal, Isir y Layla opinan, dudan y la empujan a decidir. Jasmine se pregunta si debe aceptar su deber de princesa o atreverse a salir volando, porque los muros del palacio se han vuelto una jaula. Esta vez decide cruzarlos: ya no habrá más jaulas para ella.",
+   "duracion": 160,
+   "bytes": 3205095
   }
  ]
 }

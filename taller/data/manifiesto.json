@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-03T22:44:34-05:00",
+ "ultimaActualizacion": "2026-12-06T19:43:52-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -48,6 +48,9 @@
   }
  ],
  "roster": [
+  "Akemi Salas",
+  "Camila Beltrán",
+  "Cayetana Guzmán",
   "Mateo Vizcarra",
   "Rafaella Lovato",
   "Valentina Rojas",
