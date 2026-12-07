@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-06T19:52:06-05:00",
+ "ultimaActualizacion": "2026-12-06T20:50:10-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -48,13 +48,217 @@
   }
  ],
  "roster": [
+  "Rafaella Lovato",
+  "Amaru Pérez",
+  "Valentino Salas",
+  "Renzo Saavedra",
+  "Geoffrey Tineo",
   "Akemi Salas",
   "Camila Beltrán",
   "Cayetana Guzmán",
-  "Mateo Vizcarra",
-  "Rafaella Lovato",
   "Valentina Rojas",
-  "Vania Valdiviezo"
+  "Manuel Gonzales",
+  "Rodrigo Acevedo",
+  "Joao Goyeneche",
+  "Maria Fernanda Marcano",
+  "Vania Valdiviezo",
+  "Eunice Gibson",
+  "Maria Paz Ocmin",
+  "Abigaíl Ainoha",
+  "Kendra Ascarza",
+  "Anahis",
+  "Catalina Beltrán",
+  "Lia Marcano",
+  "Benja Vera",
+  "Mateo Vizcarra"
+ ],
+ "participantes": [
+  {
+   "nombre": "Rafaella Lovato",
+   "roles": [
+    "Jasmine"
+   ],
+   "vestuarios": [
+    "Vestido Turquesa",
+    "Túnica Lila",
+    "Velo de novia"
+   ]
+  },
+  {
+   "nombre": "Amaru Pérez",
+   "roles": [
+    "Aladdin"
+   ],
+   "vestuarios": [
+    "Traje Aladdin",
+    "Príncipe Alí"
+   ]
+  },
+  {
+   "nombre": "Valentino Salas",
+   "roles": [
+    "Babkak",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Renzo Saavedra",
+   "roles": [
+    "Omar",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Geoffrey Tineo",
+   "roles": [
+    "Kassim",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Akemi Salas",
+   "roles": [
+    "Layla",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Camila Beltrán",
+   "roles": [
+    "Isir",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Cayetana Guzmán",
+   "roles": [
+    "Manal",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Valentina Rojas",
+   "roles": [
+    "Rajah",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Manuel Gonzales",
+   "roles": [
+    "Sultán",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Rodrigo Acevedo",
+   "roles": [
+    "Mercader",
+    "Genio"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Joao Goyeneche",
+   "roles": [
+    "Príncipe Abdulah",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Maria Fernanda Marcano",
+   "roles": [
+    "Razoul",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Vania Valdiviezo",
+   "roles": [
+    "Guardia Real",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Eunice Gibson",
+   "roles": [
+    "Guardia Real",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Maria Paz Ocmin",
+   "roles": [
+    "Mercader",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Abigaíl Ainoha",
+   "roles": [
+    "Mercader",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Kendra Ascarza",
+   "roles": [
+    "Mercader",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Anahis",
+   "roles": [
+    "Mercader",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Catalina Beltrán",
+   "roles": [
+    "Mendigo"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Lia Marcano",
+   "roles": [
+    "Mendigo"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Benja Vera",
+   "roles": [
+    "Jafar"
+   ],
+   "vestuarios": []
+  },
+  {
+   "nombre": "Mateo Vizcarra",
+   "roles": [
+    "Iago",
+    "Sirviente Encantado"
+   ],
+   "vestuarios": []
+  }
  ],
  "ventas": {
   "4pm": [

@@ -52,6 +52,7 @@
   .cond { color: var(--ink-soft); font-size: 13px; margin: 8px 2px 0; }
   .vacio { display: none; color: var(--ink-soft); padding: 14px 2px; }
   .totales { margin-top: 34px; }
+  table.part-tabla { min-width: 720px; } table.part-tabla td.pn-c { font-weight: 700; white-space: nowrap; }
   table.m tr.tg td { font-weight: 700; border-top: 2px solid var(--border-strong); }
   .aviso { margin-top: 28px; font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
   .err { padding: 24px 4px; color: var(--ink-soft); }
@@ -259,19 +260,25 @@
     var tg = el('tr', 'tg'); ['TOTAL GENERAL', tot.total, tot.pagadas, tot.reservadas, tot.conadis, ''].forEach(function (v, i) { tg.appendChild(el('td', i === 2 ? 'pag' : i === 3 ? 'res' : null, String(v))); }); b1.appendChild(tg);
     t1.appendChild(b1); w1.appendChild(t1); totales.appendChild(w1);
 
-    var nombres = {}; roster.forEach(function (n) { nombres[norm(n)] = n; }); Object.keys(porPart).forEach(function (k) { if (!nombres[k]) nombres[k] = k; });
-    var ks = Object.keys(nombres).sort(function (a, b) { return a.localeCompare(b, 'es'); });
+    // tabla de participantes (la del archivo central participantes.json): rol(es), vestuario(s) y entradas por función, en el orden del elenco
+    var nombres = {}, ks = [], info = {};
+    (d.participantes || []).forEach(function (p) { info[norm(p.nombre)] = p; });
+    roster.forEach(function (n) { var k = norm(n); nombres[k] = n; ks.push(k); });
+    Object.keys(porPart).forEach(function (k) { if (!nombres[k]) { nombres[k] = k; ks.push(k); } });
     if (ks.length) {
-      totales.appendChild(el('h2', 'fn', 'Participantes del roster'));
-      totales.appendChild(el('p', 'mini', plural(ks.length, 'participante', 'participantes') + ' · p = pagadas, r = reservadas'));
-      var w2 = el('div', 'tw'), t2 = el('table', 'm'), h2 = el('thead'), hr2 = el('tr');
-      hr2.appendChild(el('th', null, 'Participante')); d.funciones.forEach(function (f) { hr2.appendChild(el('th', null, f.id)); }); hr2.appendChild(el('th', null, 'Total'));
+      totales.appendChild(el('h2', 'fn', 'Participantes'));
+      totales.appendChild(el('p', 'mini', plural(ks.length, 'participante', 'participantes') + ' del elenco · p = pagadas, r = reservadas'));
+      var w2 = el('div', 'tw'), t2 = el('table', 'm part-tabla'), h2 = el('thead'), hr2 = el('tr');
+      ['Participante', 'Rol', 'Vestuario'].forEach(function (h) { hr2.appendChild(el('th', null, h)); });
+      d.funciones.forEach(function (f) { hr2.appendChild(el('th', null, f.id)); }); hr2.appendChild(el('th', null, 'Total'));
       h2.appendChild(hr2); t2.appendChild(h2);
       var b2 = el('tbody');
       ks.forEach(function (k) {
-        var tr = el('tr'), c0 = el('td', null, nombres[k]);
+        var tr = el('tr'), c0 = el('td', 'pn-c', nombres[k]), inf = info[k] || { roles: [], vestuarios: [] };
         if (!rosterVis[k]) c0.appendChild(el('span', 'mini', ' (no está en el roster)'));
         tr.appendChild(c0);
+        tr.appendChild(el('td', null, inf.roles.length ? inf.roles.join(', ') : '—'));
+        tr.appendChild(el('td', null, inf.vestuarios.length ? inf.vestuarios.join(', ') : '—'));
         var suma = 0;
         d.funciones.forEach(function (f) {
           var v = (porPart[k] || {})[f.id] || [0, 0], n = v[0] + v[1]; suma += n;
