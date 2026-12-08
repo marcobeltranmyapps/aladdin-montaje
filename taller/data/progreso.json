@@ -5,60 +5,86 @@
     {
       "name": "Acto I",
       "scenes": [
-        { "code": "P", "title": "Prólogo: Mercado de Agrabah (años atrás)", "lines": [33, 147], "status": 2, "note": "Acting ensamblado y repasado completo (nov-2026).", "songs": [] },
-        { "code": "E1", "title": "Escena Uno: Mercado", "lines": [148, 532],
-          "songs": [
-            { "code": "C1", "title": "Noche de Arabia", "lines": [158, 291], "status": 1 },
-            { "code": "C2", "title": "Un Salto Adelante", "lines": [367, 441], "status": 1, "note": "Ensamble inicial completo, con coreografía (26-set y 3-oct); falta una última repasada" },
-            { "code": "C3", "title": "Orgullosa de Mí", "lines": [488, 528], "status": 1, "note": "Ensamble completo (3-oct); falta una última repasada" }
-          ],
+        { "code": "E1", "title": "Escena Uno: Noches de Arabia", "lines": [38, 211],
+          "songs": [ { "code": "C1", "title": "Noches de Arabia", "lines": [48, 202], "status": 1 } ],
           "segments": [
-            { "from": 148, "to": 293, "status": 2, "label": "Apertura (Samira y Soraya) + 'Noche de Arabia' — acting y posiciones repasados, falta coreografía" },
-            { "from": 295, "to": 365, "status": 2, "label": "Tienda + inicio de persecución — cerrado, no reprogramar hasta el ensayo final" },
-            { "from": 366, "to": 442, "status": 2, "label": "'Un Salto Adelante' — acting y persecución repasados (la canción tiene su propio avance)" },
-            { "from": 443, "to": 484, "status": 2, "label": "Acting final: encuentro con los amigos + entrada del Príncipe Abdullah — repasado" },
-            { "from": 485, "to": 532, "status": 2, "label": "Tramo de 'Orgullosa de Mí' — acting repasado (la canción tiene su propio avance)" }
+            { "from": 38, "to": 211, "status": 2, "label": "Apertura (Samira y Soraya) + 'Noches de Arabia' — acting y posiciones repasados, falta coreografía" }
           ]
         },
-        { "code": "E2", "title": "Escena Dos: Palacio", "lines": [533, 762],
-          "songs": [ { "code": "C4", "title": "Estos Muros de Palacio", "lines": [645, 713], "status": 1 } ],
+        { "code": "E2", "title": "Escena Dos: Un Salto Adelante", "lines": [212, 392],
+          "songs": [ { "code": "C2", "title": "Un Salto Adelante", "lines": [290, 388], "status": 1, "note": "Ensamble inicial completo, con coreografía (26-set y 3-oct); falta una última repasada" } ],
           "segments": [
-            { "from": 533, "to": 644, "status": 2, "label": "Apertura: Jafar, Iago, Sultán, corte y asistentes de Jasmine — acting repasado" },
-            { "from": 714, "to": 762, "status": 2, "label": "Plan de Jafar e Iago — acting repasado" }
+            { "from": 212, "to": 289, "status": 2, "label": "Tienda + inicio de persecución — cerrado, no reprogramar hasta el ensayo final" },
+            { "from": 290, "to": 392, "status": 2, "label": "'Un Salto Adelante' — acting y persecución repasados (la canción tiene su propio avance)" }
           ]
         },
-        { "code": "E3", "title": "Escena Tres: Mercado", "lines": [763, 1085], "status": 2,
+        { "code": "E3", "title": "Escena Tres: Orgullosa de Mí", "lines": [393, 500],
+          "songs": [ { "code": "C3", "title": "Orgullosa de Mí", "lines": [453, 496], "status": 1, "note": "Ensamble completo (3-oct); falta una última repasada" } ],
+          "segments": [
+            { "from": 393, "to": 452, "status": 2, "label": "Acting final: encuentro con los amigos + entrada del Príncipe Abdullah — repasado (se agrega, antes de la canción, el momento de la mamá: 2 líneas nuevas)" },
+            { "from": 453, "to": 500, "status": 2, "label": "Tramo de 'Orgullosa de Mí' — acting repasado (la canción tiene su propio avance)" }
+          ]
+        },
+        { "code": "E4", "title": "Escena Cuatro: El Palacio", "lines": [501, 592],
+          "segments": [
+            { "from": 501, "to": 592, "status": 2, "label": "Apertura: Jafar, Iago, Sultán y corte — acting repasado" }
+          ]
+        },
+        { "code": "E5", "title": "Escena Cinco: Muros del Palacio", "lines": [593, 704],
+          "songs": [ { "code": "C4", "title": "Estos Muros de Palacio", "lines": [633, 701], "status": 1 } ],
+          "segments": [
+            { "from": 593, "to": 704, "status": 2, "label": "Asistentes de Jasmine — acting repasado" }
+          ]
+        },
+        { "code": "E6", "title": "Escena Seis: Plan Malévolo", "lines": [705, 750],
+          "segments": [
+            { "from": 705, "to": 750, "status": 2, "label": "Plan de Jafar e Iago — acting repasado" }
+          ]
+        },
+        { "code": "E7", "title": "Escena Siete: Mercado", "lines": [751, 856],
+          "segments": [
+            { "from": 751, "to": 778, "status": 2, "label": "Antes del número: Aladdin y sus amigos arman la idea — ya ensayado, con nuevas acciones en los puestos" },
+            { "from": 779, "to": 794, "status": 0, "label": "Número corto reescrito (intro instrumental, entrada de Jasmine, donaciones) — por montar" },
+            { "from": 795, "to": 856, "status": 2, "label": "Jasmine y Aladdin por el mercado + inicio de la persecución — ya ensayado" }
+          ]
+        },
+        { "code": "E8", "title": "Escena Ocho: A Mil Kilómetros", "lines": [857, 1061], "status": 2,
+          "songs": [ { "code": "C5", "title": "A Mil Kilómetros de Aquí", "lines": [909, 980], "status": 1 } ]
+        },
+        { "code": "E9", "title": "Escena Nueve: Viaje al Desierto", "lines": [1062, 1117], "status": 2 },
+        { "code": "E10", "title": "Escena Diez: La Cueva de las Maravillas", "lines": [1118, 1252], "status": 2,
+          "songs": [ { "code": "C6", "title": "Un Amigo Fiel en Mí", "lines": [1178, 1233], "status": 2, "note": "Coreografía ensamblada (arrancó el 26-set con el coreógrafo) y repasada (17-oct)" } ]
+        },
+        { "code": "E11", "title": "Escena Once: Viaje Fuera del Desierto", "lines": [1253, 1361], "status": 2,
           "songs": [
-            { "code": "C5", "title": "Babkak, Omar, Kassim, Aladdin", "lines": [787, 823], "status": 1 },
-            { "code": "C6", "title": "A mil kilómetros de aquí", "lines": [933, 1004], "status": 1 }
-          ] },
-        { "code": "E4", "title": "Escena Cuatro: Viaje al Desierto", "lines": [1086, 1141], "status": 2, "songs": [] },
-        { "code": "E5", "title": "Escena Cinco: La Cueva de las Maravillas", "lines": [1142, 1270], "status": 2,
-          "songs": [ { "code": "C7", "title": "Un Amigo Fiel en Mí", "lines": [1196, 1251], "status": 2, "note": "Coreografía ensamblada (arrancó el 26-set con el coreógrafo) y repasada (17-oct)" } ] },
-        { "code": "E6", "title": "Escena Seis: Viaje fuera del desierto", "lines": [1271, 1376], "status": 2,
-          "songs": [ { "code": "C8", "title": "Reprise Orgullosa de Mí", "lines": [1359, 1371], "status": 1 } ] }
+            { "code": "C7", "title": "Un Amigo Fiel (Reprise)", "lines": [1326, 1342], "status": 0, "note": "Reprise nueva (entran los sirvientes encantados); falta montarla" },
+            { "code": "C8", "title": "Orgullosa de Mí (Reprise)", "lines": [1344, 1356], "status": 1 }
+          ]
+        }
       ]
     },
     {
       "name": "Acto II",
       "scenes": [
-        { "code": "E7", "title": "Escena Siete: Palacio (Príncipe Alí)", "lines": [1377, 1643], "status": 2,
-          "songs": [ { "code": "C1", "title": "Príncipe Alí", "lines": [1431, 1534], "status": 1 } ] },
-        { "code": "E8", "title": "Escena Ocho: Balcón de Jasmine", "lines": [1644, 1865], "status": 2,
-          "songs": [ { "code": "C2", "title": "Un Mundo Ideal", "lines": [1728, 1806], "status": 1 } ] },
-        { "code": "E9", "title": "Escena Nueve: Mercado", "lines": [1866, 1919], "status": 2, "note": "Acting y posiciones marcados — no reprogramar hasta el ensayo final.", "songs": [] },
-        { "code": "E10", "title": "Escena Diez: Viaje al Palacio", "lines": [1920, 1943], "status": 2, "note": "Acting y posiciones marcados — no reprogramar hasta el ensayo final.", "songs": [] },
-        { "code": "E11", "title": "Escena Once: Palacio", "lines": [1944, 1969], "status": 2, "songs": [] },
-        { "code": "G2", "title": "Entrada de Genio 2", "lines": [1970, 2013], "status": 2, "songs": [] },
-        { "code": "E12", "title": "Escena Doce: Habitación del Palacio", "lines": [2014, 2102], "status": 2,
-          "songs": [ { "code": "C3", "title": "Orgullosa de Mí (Reprise)", "lines": [2072, 2090], "status": 1 } ] },
-        { "code": "E13", "title": "Escena Trece: La Boda", "lines": [2103, 2470], "status": 1,
+        { "code": "E12", "title": "Escena Doce: El Príncipe Alí", "lines": [1362, 1630], "status": 2,
+          "songs": [ { "code": "C1", "title": "El Príncipe Alí", "lines": [1418, 1521], "status": 1 } ]
+        },
+        { "code": "E13", "title": "Escena Trece: Balcón del Palacio", "lines": [1631, 1852], "status": 2,
+          "songs": [ { "code": "C2", "title": "Un Mundo Ideal", "lines": [1719, 1797], "status": 1 } ]
+        },
+        { "code": "E14", "title": "Escena Catorce: Mercado", "lines": [1853, 1906], "status": 2, "note": "Acting y posiciones marcados — no reprogramar hasta el ensayo final." },
+        { "code": "E15", "title": "Escena Quince: Viaje al Palacio", "lines": [1907, 1928], "status": 2, "note": "Acting y posiciones marcados — no reprogramar hasta el ensayo final." },
+        { "code": "E16", "title": "Escena Dieciséis: Calabozo del Palacio", "lines": [1929, 1998], "status": 2 },
+        { "code": "E17", "title": "Escena Diecisiete: Balcón del Palacio", "lines": [1999, 2085], "status": 2,
+          "songs": [ { "code": "C3", "title": "Orgullosa de Mí (Reprise de Cierre)", "lines": [2059, 2075], "status": 1 } ]
+        },
+        { "code": "E18", "title": "Escena Dieciocho: La Boda", "lines": [2086, 2447], "status": 1,
           "songs": [
-            { "code": "C4", "title": "Príncipe Alí / Jafar Reprise", "lines": [2119, 2166], "status": 1 },
-            { "code": "C5", "title": "Callar", "lines": [2191, 2217], "status": 1 },
-            { "code": "C6", "title": "El Poder", "lines": [2258, 2314], "status": 1 },
-            { "code": "C7", "title": "Un Mundo Ideal (Finale)", "lines": [2420, 2470], "status": 1 }
-          ] }
+            { "code": "C4", "title": "Callar", "lines": [2170, 2196], "status": 1 },
+            { "code": "C5", "title": "El Poder", "lines": [2235, 2291], "status": 1 },
+            { "code": "C6", "title": "Un Mundo Ideal (Finale)", "lines": [2397, 2447], "status": 1 }
+          ]
+        }
       ]
     }
   ]

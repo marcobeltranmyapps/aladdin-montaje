@@ -11,7 +11,7 @@
           "letra": "A",
           "titulo": "Aladdín callejero",
           "resumen": "Gorro tipo fez, chaleco sin mangas rojo terracota con ribetes oscuros, camisa cruda de raya fina, fajín ancho, pantalón bombacho crema, cubretobillos y morral cruzado. La guía técnica lo plantea en versión optimizada de costo: pocas piezas, telas rústicas y brillo mínimo.",
-          "escena": "Escena Uno: Mercado. Vuelve a este look al final (Escena Trece), cuando Iago le quita el turbante y queda con su vestuario original.",
+          "escena": "Escenas Uno a Tres: Mercado. Vuelve a este look al final (Escena Dieciocho: La Boda), cuando Iago le quita el turbante y queda con su vestuario original.",
           "guia": {
             "archivo": "assets/vestuarios/aladdin/guia-tecnica-a.webp",
             "w": 1448,
@@ -36,7 +36,7 @@
           "letra": "B",
           "titulo": "Príncipe Alí",
           "resumen": "Turbante alto con pluma, chaqueta marfil corta con escote en V y pedrería, cinturón con broche, pantalón bombacho, capa larga con forro estampado lavanda y cubrebotas. La guía técnica lo plantea en versión optimizada de costo: galones y aplicaciones en lugar de bordado manual.",
-          "escena": "Escena Siete: canción \"Príncipe Ali\" y llegada al palacio. En la Escena Trece Iago le quita el turbante.",
+          "escena": "Escena Doce: canción \"El Príncipe Alí\" y llegada al palacio. En la Escena Dieciocho: La Boda Iago le quita el turbante.",
           "guia": {
             "archivo": "assets/vestuarios/aladdin/guia-tecnica-b.webp",
             "w": 1448,
@@ -139,7 +139,7 @@
           "letra": "B",
           "titulo": "Túnica de mercado (lila)",
           "resumen": "Túnica lila con capucha, de estilo recatado y sencillo: lino chantú color uva, mangas amplias tipo campana, cinturón de lazo en la misma tela, bajo con volante fruncido y greca dorada en capucha, delantero, mangas y bajo. Cubre por completo el vestido turquesa y permite un cambio rápido (retirar la túnica). La guía incluye patronaje y medidas de referencia para talla M adolescente.",
-          "escena": "Escena Dos: Palacio, al final de \"Estos Muros de Palacio\", Jasmine se pone la capucha y sale corriendo. Escena Tres: Mercado, entra con la túnica y baja la capucha en la Persecución 2 para revelar su tiara; la guía prevé retirar la túnica de forma rápida y dejar a la vista el vestido turquesa.",
+          "escena": "Escena Cinco: Muros del Palacio, al final de \"Estos Muros de Palacio\", Jasmine se pone la túnica con capucha y sale corriendo. Escena Siete: Mercado, entra con la túnica y la capucha; en la Escena Ocho baja la capucha, durante la persecución, para revelar su tiara; la guía prevé retirar la túnica de forma rápida y dejar a la vista el vestido turquesa.",
           "guia": {
             "archivo": "assets/vestuarios/jasmine/guia-tecnica-lila.webp",
             "w": 1199,
@@ -158,7 +158,7 @@
           "letra": "C",
           "titulo": "Velo de novia sobre el vestido turquesa",
           "resumen": "El vestido de la boda se reemplaza por un velo largo de novia que va encima del vestido turquesa: organza tornasol marfil perlado, con orilla fina y bordado dorado de motivos vegetales, de caída suelta y vaporosa, hasta el piso con cola extendida. Se sujeta con peineta o base oculta bajo el tocado, y debe ser fácil de retirar en escena.",
-          "escena": "Escena Trece: La Boda.",
+          "escena": "Escena Dieciocho: La Boda.",
           "guia": {
             "archivo": "assets/vestuarios/jasmine/guia-tecnica-velo-novia.webp",
             "w": 1122,
@@ -206,7 +206,7 @@
           "letra": "A",
           "titulo": "Genio azul",
           "resumen": "Chaqueta corta azul rey con cuello ornamental dorado, mangas con volumen, fajín rojo estampado, pantalón bombacho con arabescos y cubrebotas. Lleva brazaletes desprendibles con imanes: se sueltan de forma rápida y segura cuando el Genio pierde sus poderes. La guía técnica lo plantea en versión optimizada de costo: galones y aplicaciones en lugar de bordado manual.",
-          "escena": "Escena Cinco: La Cueva de las Maravillas, cuando Aladdín frota la lámpara y el Genio aparece.",
+          "escena": "Escena Diez: La Cueva de las Maravillas, cuando Aladdín frota la lámpara y el Genio aparece.",
           "guia": {
             "archivo": "assets/vestuarios/genio/guia-tecnica-a.webp",
             "w": 1448,
@@ -254,7 +254,7 @@
           "letra": "A",
           "titulo": "Gran visir: versión combinada",
           "resumen": "Tocado alto negro con pieza roja y vivos dorados, túnica negra con líneas verticales doradas, mangas rojas, hombreras angulares, faja roja y capa larga negra con forro rojo. La guía técnica combina la lectura clara de la referencia 1 (silueta, colores y tocado icónicos) con la riqueza de la referencia 2 (cuello y pechera ornamentales, verticales dorados y capa de gran caída), en versión optimizada de costo. Barba y perilla postizas opcionales.",
-          "escena": "Aparece desde la Escena Uno y tiene su peso en la Escena Dos: Palacio, con Iago, el Sultán y el Príncipe Abdullah.",
+          "escena": "Aparece desde la Escena Uno y tiene su peso en la Escena Cuatro: El Palacio, con Iago, el Sultán y el Príncipe Abdullah, y en la Escena Seis: Plan Malévolo.",
           "guia": {
             "archivo": "assets/vestuarios/jafar/guia-tecnica.webp",
             "w": 1448,
@@ -296,7 +296,7 @@
           "letra": "A",
           "titulo": "Iago: versión para adolescente",
           "resumen": "Turbante con pluma y broche, chaleco corto carmín y fucsia con vivos dorados, camisa crema de manga amplia, hombreras suaves, faja envolvente en capas (rojo, fucsia, naranja y azul), pantalón bombacho y brazaletes opcionales. La guía técnica lo plantea en versión optimizada para intérprete adolescente: ligero, cómodo y de cambio rápido, con galones y pasamanería en lugar de bordado pesado.",
-          "escena": "Acompaña a Jafar en sus escenas: aparece desde la Escena Uno y en la Escena Dos: Palacio.",
+          "escena": "Acompaña a Jafar en sus escenas: aparece desde la Escena Uno, en la Escena Cuatro: El Palacio y en la Escena Seis: Plan Malévolo.",
           "guia": {
             "archivo": "assets/vestuarios/iago/guia-tecnica-1.webp",
             "w": 1448,
@@ -331,7 +331,7 @@
           "letra": "A",
           "titulo": "Sultán árabe",
           "resumen": "Turbante voluminoso con pluma alta y broche, abrigo o caftán largo con bordado arabesco, túnica interior con botones, fajín drapeado, pantalón bombacho, cubrebotas y collar ornamental. Paleta marfil, crema y champagne con acentos verde agua y celeste. La guía técnica lo plantea en versión optimizada de costo: galones y pasamanería en lugar de bordado completo.",
-          "escena": "Escena Dos: Palacio, junto a Jafar, Iago y el Príncipe Abdullah. Antes aparece brevemente en la Escena Uno.",
+          "escena": "Escena Cuatro: El Palacio, junto a Jafar, Iago y el Príncipe Abdullah. Antes aparece brevemente en la Escena Uno.",
           "guia": {
             "archivo": "assets/vestuarios/sultan/guia-tecnica-1.webp",
             "w": 1448,
@@ -377,7 +377,7 @@
           "letra": "A",
           "titulo": "Amigas de Jasmine: versión para adolescentes",
           "resumen": "Vestido largo lila con corpiño entallado decorado con pedrería y galones, mangas cortas suaves, panel ilusión color piel en escote y abdomen, falda fluida de varias capas, cinturón decorado y tiara ligera. La guía técnica lo plantea para intérpretes adolescentes: recato, comodidad y brillo controlado, con la misma base para todas y variantes de color (lila suave, lavanda rosada y periwinkle).",
-          "escena": "Escena Dos: Palacio, incluida la canción \"Estos Muros de Palacio\", junto a Jasmine.",
+          "escena": "Escena Cinco: Muros del Palacio, incluida la canción \"Estos Muros de Palacio\", junto a Jasmine.",
           "guia": {
             "archivo": "assets/vestuarios/amigas-jasmine/guia-tecnica-vestidos.webp",
             "w": 1448,
@@ -416,7 +416,7 @@
           "letra": "A",
           "titulo": "Babkak, Omar y Kasim",
           "resumen": "Tres siluetas con una misma base de patronaje (chaleco o cuerpo superior, pantalón bombacho, fajín superpuesto, brazaletes y gorrito pequeño), diferenciadas por color y volumen. Babkak, el amigo grande y cómico: verde lima y oliva, silueta amplia con mezcla de estampados. Omar, el ágil y carismático: turquesa y azul petróleo, silueta entallada. Kasim, el aventurero y cachondo: rojo y crema, chaleco corto y abierto con bombacho calado y fajín anaranjado. La guía técnica los plantea en versión optimizada de costo.",
-          "escena": "Escena Uno: Mercado, y de nuevo en la Escena Tres (canción \"Babkak, Omar, Kassim, Aladdin\"). En la Escena Siete entran con ropa elegante de comitiva.",
+          "escena": "Escenas Dos y Tres: Mercado, y de nuevo en la Escena Siete: Mercado (número corto de los cuatro, solo con la introducción instrumental). En la Escena Doce: El Príncipe Alí entran con ropa elegante de comitiva.",
           "guia": {
             "archivo": "assets/vestuarios/amigos-aladdin/guia-tecnica.webp",
             "w": 1448,
@@ -518,7 +518,7 @@
           "letra": "A",
           "titulo": "Guardias árabes: versión masculina y femenina",
           "resumen": "Turbante claro de tela ligera, chaleco negro sin mangas con ornamentos dorados, faja vino en capas, pantalón bombacho marfil con galón dorado y cubrebotas claras. La guía técnica propone dos versiones coordinadas, masculina y femenina (esta última con sobre-faldón corto en rojo vino), pensadas para producción teatral real: alta legibilidad a distancia, movilidad para la coreografía y costo moderado.",
-          "escena": "Escena Uno: Mercado (persecución en \"Un Salto Adelante\") y Escena Tres: Mercado (Persecución 1, con Razoul).",
+          "escena": "Escena Dos: Un Salto Adelante (persecución en \"Un Salto Adelante\") y Escena Siete: Mercado (la persecución, con Razoul).",
           "guia": {
             "archivo": "assets/vestuarios/guardias/guia-tecnica.webp",
             "w": 1448,
@@ -547,7 +547,7 @@
           "letra": "A",
           "titulo": "Sirviente encantado: versión hombre y mujer (adolescente)",
           "resumen": "Montera (fez) roja con flor de lis y borla dorada, chaleco rojo sin mangas con galón dorado y botones dorados, pantalón tipo harén morado amplio con ajuste en tobillos y cubrebotas negras lisas. La guía técnica trae versión masculina y femenina para intérpretes adolescentes, con planos de patronaje y especificaciones de confección. Diseñado para danza y escena.",
-          "escena": "Coreografía de \"Un amigo fiel en mí\" (Escena Cinco: La Cueva de las Maravillas), junto al Genio.",
+          "escena": "Coreografía de \"Un amigo fiel en mí\" (Escena Diez: La Cueva de las Maravillas) y de la reprise \"Un amigo fiel\" (Escena Once: Viaje Fuera del Desierto), junto al Genio.",
           "guia": {
             "archivo": "assets/vestuarios/sirviente-encantado/sirviente-encantado.webp",
             "w": 1216,

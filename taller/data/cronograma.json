@@ -1,7 +1,7 @@
 {
-  "premiere": "2026-12-13",
-  "premiereConfirmed": false,
-  "premiereNote": "Objetivo aproximado. 'Ensamble inicial' iba más lento de lo previsto (Escena Uno y Tres tomaron más sesiones de las planeadas), así que en vez de mover el estreno se agrupó lo pendiente en un bloque de ensayos extra (sin fecha fija) que se irá agendando y achicando según haga falta. La confirmación definitiva depende de cómo avance ese bloque.",
+  "premiere": "2027-02-20",
+  "premiereConfirmed": true,
+  "premiereNote": "Estreno confirmado: sábado 20 de febrero de 2027, con 2 funciones (4:00 p.m. y 7:00 p.m.) en el Teatro Antonio Banderas del Centro Español. 'Ensamble inicial' iba más lento de lo previsto, así que lo pendiente se agrupó en un bloque de ensayos extra (sin fecha fija) que se irá agendando y achicando según haga falta.",
   "rehearsalTime": "Sábados, 10:30 a.m. – 2:00 p.m.",
   "sessions": [
     { "date": "2026-09-05", "phase": "Ensamble inicial", "num": "02·03·05", "desc": "Escena Uno (resto) + Escena Dos (Jafar/Iago/Sultán) + Escena Cuatro",
@@ -135,13 +135,52 @@
         { "scene": "E13", "name": "La Boda", "tasks": [ "Pulir: transiciones y ritmo" ] }
       ] },
 
-    { "date": "2026-12-05", "phase": "Ensayos generales", "num": "01–15", "desc": "Ensayo general 1: obra completa de principio a fin",
+    { "date": "2026-12-05", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–07", "desc": "Pulido Acto I: Prólogo – Escena Seis",
+      "objective": "Pulir entradas/salidas, transiciones y ritmo de todo el Acto I",
+      "activities": [
+        { "scene": "Acto I", "name": "completo", "tasks": [ "Pulir: de principio a fin, escena por escena" ] }
+      ] },
+    { "date": "2026-12-12", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "08–15", "desc": "Pulido Acto II: Escena Siete – Escena Trece",
+      "objective": "Pulir entradas/salidas, transiciones y ritmo de todo el Acto II",
+      "activities": [
+        { "scene": "Acto II", "name": "completo", "tasks": [ "Pulir: de principio a fin, escena por escena" ] }
+      ] },
+    { "date": "2026-12-19", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Primer corrido de la obra completa",
+      "objective": "Correr la obra de principio a fin y detectar lo que todavía falla",
+      "activities": [
+        { "scene": "Obra", "name": "completa", "tasks": [ "Correr: de principio a fin, con pausas solo para anotar" ] }
+      ] },
+    { "date": "2026-12-26", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Por confirmar — posible descanso por fiestas (Navidad)",
+      "objective": "Si hay ensayo: repasar lo que salió débil en el primer corrido" },
+    { "date": "2027-01-02", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Por confirmar — posible descanso por fiestas (Año Nuevo)",
+      "objective": "Si hay ensayo: repasar lo que salió débil en el primer corrido" },
+    { "date": "2027-01-09", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Pulido de los puntos débiles del primer corrido",
+      "objective": "Cerrar las escenas y transiciones que quedaron pendientes en el corrido",
+      "activities": [
+        { "scene": "Obra", "name": "completa", "tasks": [ "Repasar: escenas y transiciones marcadas en el primer corrido" ] }
+      ] },
+    { "date": "2027-01-16", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Números musicales: canciones y coreografías",
+      "objective": "Afinar canciones, armonías y coreografías de todos los números musicales",
+      "activities": [
+        { "scene": "Obra", "name": "números musicales", "tasks": [ "Afinar: canciones, armonías y coreografías" ] }
+      ] },
+    { "date": "2027-01-23", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Corrido completo con vestuario y utilería",
+      "objective": "Correr la obra completa con vestuario y utilería reales",
+      "activities": [
+        { "scene": "Obra", "name": "completa", "tasks": [ "Correr: con vestuario y utilería" ] }
+      ] },
+    { "date": "2027-01-30", "phase": "Pulido (transiciones, entradas/salidas, ritmo)", "num": "01–15", "desc": "Corrido completo con escenografía y cambios de escena",
+      "objective": "Ensayar los cambios de escena con la escenografía y el ritmo final",
+      "activities": [
+        { "scene": "Obra", "name": "completa", "tasks": [ "Correr: con escenografía y cambios de escena" ] }
+      ] },
+    { "date": "2027-02-06", "phase": "Ensayos generales", "num": "01–15", "desc": "Ensayo general 1: obra completa de principio a fin",
       "objective": "Correr la obra completa de principio a fin, sin pausas",
       "activities": [
         { "scene": "Obra", "name": "completa", "tasks": [ "Correr: de principio a fin, sin pausas" ] }
       ] },
-    { "date": "2026-12-12", "phase": "Ensayos generales", "num": "01–15", "desc": "Ensayo general 2: técnica, vestuario y último repaso — víspera del estreno",
-      "objective": "Último repaso general con técnica y vestuario, antes del estreno",
+    { "date": "2027-02-13", "phase": "Ensayos generales", "num": "01–15", "desc": "Ensayo general 2: técnica, vestuario y último repaso — una semana antes del estreno",
+      "objective": "Último repaso general con técnica y vestuario, antes del estreno del 20 de febrero",
       "activities": [
         { "scene": "Obra", "name": "completa", "tasks": [ "Técnica", "Vestuario", "Último repaso corrido" ] }
       ] }
