@@ -46,6 +46,23 @@
   #scene-search:focus { outline: none; border-color: var(--border-strong); }
   .scene-empty { text-align: center; color: var(--ink-soft); font-size: 13.5px; padding: 30px 0; }
 
+  /* ---------- Botón de descarga del libreto en PDF ---------- */
+  .btn-download {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; margin: 14px 0 4px; padding: 13px 16px; border-radius: 10px; border: none;
+    background: var(--brass); color: var(--brass-ink); text-decoration: none;
+    font-family: var(--font-body); font-weight: 700; font-size: 15px;
+    transition: transform 120ms ease, filter 120ms ease;
+  }
+  /* El botón vive dentro de <header class="masthead">, y style.css pone un halo
+     (text-shadow) a todo `.masthead *` para el texto suelto sobre la foto de fondo.
+     Sobre el botón dorado ese halo oscuro se ve como una sombra: se anula aquí. */
+  .btn-download, .btn-download * { text-shadow: none; }
+  .btn-download:hover { filter: brightness(1.06); }
+  .btn-download:active { transform: scale(0.98); }
+  .btn-download svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-download small { font-weight: 500; opacity: 0.8; font-size: 12.5px; }
+
   /* ---------- Vista de escena (formato guion) ---------- */
   .scene-header { position: relative; margin-bottom: 22px; padding-right: 60px; }
   .scene-header .act { color: var(--teal); }
@@ -182,16 +199,18 @@ const root = document.getElementById("root");
 let SCENES = null;
 
 const MUSIC_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+const DOWNLOAD_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>`;
 function pad2(n) { return String(n).padStart(2, "0"); }
 
 const SCENE_ORDINALS = {
   "UNO": 1, "DOS": 2, "TRES": 3, "CUATRO": 4, "CINCO": 5, "SEIS": 6,
-  "SIETE": 7, "OCHO": 8, "NUEVE": 9, "DIEZ": 10, "ONCE": 11, "DOCE": 12, "TRECE": 13
+  "SIETE": 7, "OCHO": 8, "NUEVE": 9, "DIEZ": 10, "ONCE": 11, "DOCE": 12, "TRECE": 13,
+  "CATORCE": 14, "QUINCE": 15, "DIECISÉIS": 16, "DIECISIETE": 17, "DIECIOCHO": 18
 };
 
 // El número flotante refleja el nombre de la escena (ESCENA CINCO -> 05), no
-// su posición en la lista: así el Prólogo y la Entrada de Genio 2, que no
-// son "Escena N", no llevan número.
+// su posición en la lista: así los encabezados que no son "Escena N" no
+// llevan número.
 function sceneBadge(scene) {
   const m = /^ESCENA\s+([A-ZÁÉÍÓÚÑ]+)\s*:/i.exec(scene.title);
   if (!m) return null;
@@ -276,6 +295,9 @@ function renderList() {
       <div class="brand">B612 Audiovisual</div>
       <h1>Libreto</h1>
       <p class="sub">Toca una escena para leerla en formato de guion.</p>
+      <a class="btn-download" href="data/Libreto_Aladdin.pdf" download="Libreto_Aladdin.pdf">
+        ${DOWNLOAD_ICON}<span>Descargar libreto <small>(PDF)</small></span>
+      </a>
     </header>
     <div id="scene-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
