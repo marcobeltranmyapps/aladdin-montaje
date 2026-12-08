@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-06T20:50:10-05:00",
+ "ultimaActualizacion": "2026-12-08T10:13:19-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -64,7 +64,7 @@
   "Vania Valdiviezo",
   "Eunice Gibson",
   "Maria Paz Ocmin",
-  "Abigaíl Ainoha",
+  "Abigaíl León",
   "Kendra Ascarza",
   "Anahis",
   "Catalina Beltrán",
@@ -207,7 +207,7 @@
    "vestuarios": []
   },
   {
-   "nombre": "Abigaíl Ainoha",
+   "nombre": "Abigaíl León",
    "roles": [
     "Mercader",
     "Sirviente Encantado"

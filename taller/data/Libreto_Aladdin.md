@@ -23,7 +23,7 @@
 19. Mercader 1 - Samira: Eunice Gibson
 20. Mercader 2 - Soraya: Kendra Ascarza
 21. Mercader 3: Rodrigo Acevedo
-22. Mercader 4: Abigail Ainoha
+22. Mercader 4: Abigaíl León
 23. Mercader 5: María Paz
 24. Mercader 6: Anahis
 25. Niña 1: Catalina Beltrán
