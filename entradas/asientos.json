@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-09T09:12:57-05:00"
+  "ultimaActualizacion": "2026-12-09T09:25:42-05:00"
  },
  "funciones": [
   {
@@ -70,6 +70,16 @@
  ],
  "asientos": {
   "4pm": [
+   {
+    "id": "2A",
+    "estado": "ocupado",
+    "participante": "Amaru"
+   },
+   {
+    "id": "3A",
+    "estado": "ocupado",
+    "participante": "Amaru"
+   },
    {
     "id": "4A",
     "estado": "ocupado",
@@ -304,16 +314,6 @@
     "id": "12N",
     "estado": "ocupado",
     "participante": "Valentina"
-   },
-   {
-    "id": "13N",
-    "estado": "ocupado",
-    "participante": "Amaru"
-   },
-   {
-    "id": "14N",
-    "estado": "ocupado",
-    "participante": "Amaru"
    },
    {
     "id": "6O",

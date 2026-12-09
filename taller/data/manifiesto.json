@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-09T09:12:57-05:00",
+ "ultimaActualizacion": "2026-12-09T09:25:42-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -262,6 +262,24 @@
  ],
  "ventas": {
   "4pm": [
+   {
+    "fila": "A",
+    "numero": 2,
+    "estado": "ocupado",
+    "nombre": "Giuliana Carrión Cantuarias",
+    "participante": "Amaru Pérez",
+    "fechaReserva": "",
+    "fechaPago": "09/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 3,
+    "estado": "ocupado",
+    "nombre": "Giuliana Carrión Cantuarias",
+    "participante": "Amaru Pérez",
+    "fechaReserva": "",
+    "fechaPago": "09/12/2026"
+   },
    {
     "fila": "A",
     "numero": 4,
@@ -684,24 +702,6 @@
     "participante": "Valentina Rojas",
     "fechaReserva": "02/12/2026",
     "fechaPago": "02/12/2026"
-   },
-   {
-    "fila": "N",
-    "numero": 13,
-    "estado": "ocupado",
-    "nombre": "Giuliana Carrión Cantuarias",
-    "participante": "Amaru Pérez",
-    "fechaReserva": "",
-    "fechaPago": "09/12/2026"
-   },
-   {
-    "fila": "N",
-    "numero": 14,
-    "estado": "ocupado",
-    "nombre": "Giuliana Carrión Cantuarias",
-    "participante": "Amaru Pérez",
-    "fechaReserva": "",
-    "fechaPago": "09/12/2026"
    },
    {
     "fila": "O",
