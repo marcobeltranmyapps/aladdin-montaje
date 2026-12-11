@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-09T09:25:42-05:00",
+ "ultimaActualizacion": "2026-12-11T09:28:14-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -857,6 +857,15 @@
     "participante": "Rafaella Lovato",
     "fechaReserva": "06/12/2026",
     "fechaPago": "06/12/2026"
+   },
+   {
+    "fila": "A",
+    "numero": 15,
+    "estado": "ocupado",
+    "nombre": "Marlon Quinto",
+    "participante": "Akemi Salas",
+    "fechaReserva": "",
+    "fechaPago": "11/12/2026"
    },
    {
     "fila": "B",
