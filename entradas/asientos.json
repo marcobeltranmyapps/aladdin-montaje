@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-11T09:28:14-05:00"
+  "ultimaActualizacion": "2026-12-13T22:07:48-05:00"
  },
  "funciones": [
   {
@@ -184,6 +184,16 @@
     "id": "13B",
     "estado": "ocupado",
     "participante": "Vania"
+   },
+   {
+    "id": "14B",
+    "estado": "ocupado",
+    "participante": "Mateo"
+   },
+   {
+    "id": "15B",
+    "estado": "ocupado",
+    "participante": "Mateo"
    },
    {
     "id": "5C",

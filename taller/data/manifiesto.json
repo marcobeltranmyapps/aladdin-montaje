@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-11T09:28:14-05:00",
+ "ultimaActualizacion": "2026-12-13T22:07:48-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -468,6 +468,24 @@
     "participante": "Vania Valdiviezo",
     "fechaReserva": "",
     "fechaPago": "03/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 14,
+    "estado": "ocupado",
+    "nombre": "Carmen Marrou",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "13/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 15,
+    "estado": "ocupado",
+    "nombre": "Carmen Marrou",
+    "participante": "Mateo Vizcarra",
+    "fechaReserva": "",
+    "fechaPago": "13/12/2026"
    },
    {
     "fila": "C",
