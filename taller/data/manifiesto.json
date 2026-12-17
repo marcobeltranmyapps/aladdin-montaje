@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-13T22:07:48-05:00",
+ "ultimaActualizacion": "2026-12-17T10:02:22-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -387,6 +387,24 @@
     "participante": "Mateo Vizcarra",
     "fechaReserva": "",
     "fechaPago": "01/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 2,
+    "estado": "ocupado",
+    "nombre": "Giuliana Cantuarias",
+    "participante": "Amaru Pérez",
+    "fechaReserva": "",
+    "fechaPago": "17/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 3,
+    "estado": "ocupado",
+    "nombre": "Giuliana Cantuarias",
+    "participante": "Amaru Pérez",
+    "fechaReserva": "",
+    "fechaPago": "17/12/2026"
    },
    {
     "fila": "B",
