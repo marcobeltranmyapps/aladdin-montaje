@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-07T00:44:09+00:00",
+ "actualizado": "2026-12-25T15:18:13+00:00",
  "canciones": [
   {
    "n": 1,
@@ -24,6 +24,18 @@
    "sinopsis": "El Sultán le ha dado un ultimátum: si Jasmine no elige pretendiente, él lo elegirá por ella. Sus asistentes Rajah, Manal, Isir y Layla opinan, dudan y la empujan a decidir. Jasmine se pregunta si debe aceptar su deber de princesa o atreverse a salir volando, porque los muros del palacio se han vuelto una jaula. Esta vez decide cruzarlos: ya no habrá más jaulas para ella.",
    "duracion": 160,
    "bytes": 3205095
+  },
+  {
+   "n": 3,
+   "slug": "noches-de-arabia",
+   "titulo": "Noches de Arabia",
+   "interpretes": "Eunice Gibson (Samira), Kendra Ascarza (Soraya) y elenco",
+   "pagina": "/cancion/noches-de-arabia/",
+   "archivo": "03-noches-de-arabia.mp3",
+   "portada": "03-noches-de-arabia.webp",
+   "sinopsis": "Samira y Soraya nos dan la bienvenida a la legendaria Agrabah: caravanas, especias, telas y un viejo bazar donde siempre hay música. Entre baile y baile aparecen quienes vivirán esta historia —Aladdin y sus amigos, Jasmine, el Sultán, Jafar e Iago— y una lámpara que encierra a un genio con ganas de salir. Una noche de Arabia en la que todo puede pasar.",
+   "duracion": 376,
+   "bytes": 7523238
   }
  ]
 }
