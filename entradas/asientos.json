@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-24T05:31:24-05:00"
+  "ultimaActualizacion": "2026-12-25T10:08:43-05:00"
  },
  "funciones": [
   {
@@ -337,32 +337,32 @@
    },
    {
     "id": "13N",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
     "id": "14N",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
     "id": "15N",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
     "id": "16N",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
     "id": "17N",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
     "id": "18N",
-    "estado": "reserva",
+    "estado": "ocupado",
     "participante": "Valentina"
    },
    {
