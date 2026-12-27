@@ -1,7 +1,7 @@
 {
  "evento": "Aladdin y la lámpara maravillosa",
  "teatro": "Teatro Antonio Banderas — Centro Español",
- "ultimaActualizacion": "2026-12-27T09:38:33-05:00",
+ "ultimaActualizacion": "2026-12-27T09:39:44-05:00",
  "funciones": [
   {
    "id": "4pm",
@@ -974,6 +974,24 @@
     "participante": "Amaru Pérez",
     "fechaReserva": "",
     "fechaPago": "09/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 11,
+    "estado": "ocupado",
+    "nombre": "Greace",
+    "participante": "Amaru Pérez",
+    "fechaReserva": "",
+    "fechaPago": "27/12/2026"
+   },
+   {
+    "fila": "B",
+    "numero": 12,
+    "estado": "ocupado",
+    "nombre": "Greace",
+    "participante": "Amaru Pérez",
+    "fechaReserva": "",
+    "fechaPago": "27/12/2026"
    },
    {
     "fila": "B",
