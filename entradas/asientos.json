@@ -7,7 +7,7 @@
   "maxPorCompra": 10,
   "preventaHasta": "2027-02-13T23:59:59-05:00",
   "whatsapp": "51977698232",
-  "ultimaActualizacion": "2026-12-27T09:39:44-05:00"
+  "ultimaActualizacion": "2027-01-01T20:19:55-05:00"
  },
  "funciones": [
   {
@@ -481,6 +481,11 @@
     "id": "13B",
     "estado": "ocupado",
     "participante": "Amaru"
+   },
+   {
+    "id": "14B",
+    "estado": "ocupado",
+    "participante": "Rafaella"
    },
    {
     "id": "13C",
